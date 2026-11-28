@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.12.2 — Exemplos genéricos nas configurações da crônica
+
+- As dicas das configurações "Crônica: nome" e "Crônica: cidade" usam exemplos genéricos ("Noites de Sangue", "São Paulo") e dizem o que acontece quando o campo fica vazio. Todas as configurações da crônica são opcionais: em branco, o gerador funciona para qualquer crônica (cidade "sua cidade", ano atual, Princípios Humanistas do Manual Básico).
+
 ## 1.12.1 — Mortais e Carniçais por arquétipos
 
 - **Mortais e Carniçais jogadores** passam a usar os mesmos 12 arquétipos dos Vampiros (`chargen/scripts/auto-mortal.js`): Atributos e Habilidades pelas prioridades do arquétipo, Força de Vontade mínima de 4, Vantagens em pacotes e Defeitos comuns entre mortais (Inimigo, Malquisto, Dependência, Segredo Sombrio, Perseguidores, Infâmia), sempre dentro das pastas permitidas e das exclusões. As regras da ficha não mudam: cotas do Manual Básico, Especializações gratuitas, Humanidade 7, 7 pontos de Vantagens e 2 de Defeitos.

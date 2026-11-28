@@ -13,12 +13,12 @@ Hooks.once('init', () => {
   // Crônica: usada pela criação automática (datas, cidade, nomes) e pelo assistente (Princípios da Crônica).
   game.settings.register(MODULE_ID, 'chronicleName', {
     name: 'Crônica: nome',
-    hint: 'Preenche o campo Crônica das fichas criadas automaticamente. Ex.: "A Luz da Lua".',
+    hint: 'Preenche o campo Crônica das fichas criadas automaticamente. Ex.: "Noites de Sangue". Vazio deixa o campo em branco.',
     scope: 'world', config: true, type: String, default: ''
   })
   game.settings.register(MODULE_ID, 'chronicleCity', {
     name: 'Crônica: cidade',
-    hint: 'Cidade onde a crônica se passa, usada nas histórias geradas. Ex.: "Santa Verena".',
+    hint: 'Cidade onde a crônica se passa, usada nas histórias geradas. Ex.: "São Paulo". Vazio usa "sua cidade".',
     scope: 'world', config: true, type: String, default: ''
   })
   game.settings.register(MODULE_ID, 'chronicleYear', {
