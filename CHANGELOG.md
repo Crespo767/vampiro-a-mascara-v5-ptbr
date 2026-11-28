@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.12.3 — Antagonistas do Manual Básico
+
+- **O compêndio "Antagonistas do Guia do Jogador" passa a se chamar "Antagonistas"** e agora tem uma pasta por livro. O id interno do pacote não mudou, então links e mundos que já usam o compêndio continuam funcionando.
+- **Pasta "Manual Básico", com 23 PdNs novos** (cap. Ferramentas, p. 370–377), conferidos na imagem do livro: 7 mortais (Detetive da Polícia, Criminoso, Clérigo, Caçador da Fé, Investigador da Inquisição, Inquisidor Delta e Carniçal), 7 animais (Morcego, Urso, Ave de Rapina, Cão de Guarda, Cavalo, Rato e Lobo), 5 vampiros (Harpia de Elísio, Revolucionário Anarch, Bispo Nodista, Xerife Sanguinário e Criatura) e 4 criaturas de horror (Lobisomem, Mago, Feérico e Espectro). Mortais e animais usam a ficha de PdN com as Paradas de Dados Padrão e Excepcionais; vampiros e criaturas de horror usam a ficha de Vampiro, porque o livro dá Atributos, Habilidades e Disciplinas completos. Textos, regras especiais e página de cada um ficam nas notas da ficha.
+- **Pasta "Guia do Jogador":** os 5 Atores que já existiam (Szlachta, Vozhd, Cadáver sem Mente, Cadáver Agressivo e Servo Homuncular), sem mudanças.
+- **Correção — "Criar Ficha Automática" usada por jogador:** quando a pasta da ficha ainda não existia (a "… — Criação Automática" ou a escolhida no campo Pasta), a criação falhava, porque no Foundry só Assistente ou Narrador cria pastas. Isso valia para todos os tipos, inclusive o novo gerador de Vampiros da 1.12.0. Agora o jogador recebe a ficha fora de pasta e o Narrador pode movê-la depois; se a pasta já existe, ela é usada normalmente. Para Narrador e Assistente nada muda.
+
 ## 1.12.2 — Exemplos genéricos nas configurações da crônica
 
 - As dicas das configurações "Crônica: nome" e "Crônica: cidade" usam exemplos genéricos ("Noites de Sangue", "São Paulo") e dizem o que acontece quando o campo fica vazio. Todas as configurações da crônica são opcionais: em branco, o gerador funciona para qualquer crônica (cidade "sua cidade", ano atual, Princípios Humanistas do Manual Básico).

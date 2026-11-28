@@ -473,8 +473,10 @@ export async function autoCreateVampire ({ seed, name, clan: clanChoice, age, ar
   const seaLabel = gender === 'f' && sea.labelF ? sea.labelF : sea.label
 
   const folderName = folder?.trim() || DEFAULT_FOLDER
-  const folderDoc = game.folders.find(f => f.type === 'Actor' && f.name === folderName) ?? await Folder.create({ name: folderName, type: 'Actor' })
-  const actor = await Actor.create({ name: pcName.full, type: 'vampire', folder: folderDoc.id })
+  // Só Assistente ou Narrador cria pastas no Foundry; o jogador cria o Ator fora de pasta.
+  const folderDoc = game.folders.find(f => f.type === 'Actor' && f.name === folderName) ??
+    (Folder.canUserCreate(game.user) ? await Folder.create({ name: folderName, type: 'Actor' }) : null)
+  const actor = await Actor.create({ name: pcName.full, type: 'vampire', folder: folderDoc?.id ?? null })
 
   try {
     // Datas do Mar do Tempo
