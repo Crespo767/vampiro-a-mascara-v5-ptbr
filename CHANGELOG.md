@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.12.5 — Antagonistas do Manual Básico sem retratos
+
+- **Os retratos da 1.12.4 saíram.** Foram reprovados; os 23 PdNs do Manual Básico voltam ao ícone padrão até haver retratos aprovados. Os 5 do Guia do Jogador continuam com os seus.
+
 ## 1.12.4 — Retratos dos Antagonistas do Manual Básico
 
 - **Retratos (ficha e token) para os 23 PdNs do Manual Básico** no compêndio Antagonistas, no mesmo estilo pintado dos 5 do Guia do Jogador, em `assets/antagonistas/` (WebP de 512 px). Gerados localmente com Qwen-Image 2512 (Apache 2.0); são imagens feitas para o módulo, não arte dos livros. Os 28 Antagonistas agora têm retrato.
