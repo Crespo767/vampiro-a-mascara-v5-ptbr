@@ -26,7 +26,7 @@ const DEFAULT_FOLDER = 'PJs — Criação Automática'
 const DISCIPLINE_IDS = new Set(['animalism', 'auspex', 'bloodsorcery', 'sorcery', 'celerity', 'dominate', 'fortitude', 'obfuscate', 'oblivion', 'potence', 'presence', 'protean'])
 const discId = id => id === 'bloodsorcery' ? 'sorcery' : id
 const REQUIRED_SPECIALTY_DEFAULTS = { academics: ['História', 'Direito', 'Literatura'], craft: ['Mecânica', 'Marcenaria', 'Costura'], performance: ['Música', 'Teatro', 'Dança'], science: ['Química', 'Biologia', 'Física'] }
-const RESOURCES_CASH = [50, 300, 1200, 5000, 20000, 100000]
+export const RESOURCES_CASH = [50, 300, 1200, 5000, 20000, 100000]
 
 // Mar do Tempo (Manual Básico p. 137 e p. 151). O ano final do Neófito ("até uma década atrás") e o
 // intervalo da Cria ("últimos 15 anos") dependem do ano da crônica.
@@ -48,20 +48,20 @@ export function seededPicker (seed) {
     return list[(state >>> 0) % list.length]
   }
 }
-const range = (a, b) => Array.from({ length: Math.max(b - a + 1, 1) }, (_, i) => a + i)
-const shuffled = (list, rand) => { const pool = [...list]; const out = []; while (pool.length) { const item = rand(pool); pool.splice(pool.indexOf(item), 1); out.push(item) } return out }
-const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+export const range = (a, b) => Array.from({ length: Math.max(b - a + 1, 1) }, (_, i) => a + i)
+export const shuffled = (list, rand) => { const pool = [...list]; const out = []; while (pool.length) { const item = rand(pool); pool.splice(pool.indexOf(item), 1); out.push(item) } return out }
+export const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const stripTags = html => String(html).replace(/<[^>]+>/g, '')
-const dots = n => '•'.repeat(Math.max(n, 0))
+export const dots = n => '•'.repeat(Math.max(n, 0))
 const copy = doc => { const data = doc.toObject(); delete data._id; delete data.ownership; return data }
 const flagsOf = doc => doc.flags?.[ID] ?? {}
-const lower = s => s.charAt(0).toLocaleLowerCase('pt-BR') + s.slice(1)
+export const lower = s => s.charAt(0).toLocaleLowerCase('pt-BR') + s.slice(1)
 const upper = s => s.charAt(0).toLocaleUpperCase('pt-BR') + s.slice(1)
 const enName = doc => doc?.flags?.babele?.originalName ?? doc?.name
 
 // Troca leve de posições vizinhas: mantém as prioridades do arquétipo, mas dois personagens do mesmo
 // arquétipo não saem idênticos.
-function prioritized (list, rand) {
+export function prioritized (list, rand) {
   const out = [...list]
   for (let i = 0; i < out.length - 1; i++) {
     if (rand([false, false, true])) { [out[i], out[i + 1]] = [out[i + 1], out[i]]; i++ }
@@ -69,7 +69,7 @@ function prioritized (list, rand) {
   return out
 }
 
-function assignByPriority (order, quota) {
+export function assignByPriority (order, quota) {
   const ratings = Object.entries(quota).map(([r, n]) => [Number(r), n]).sort((a, b) => b[0] - a[0])
   const result = {}
   let i = 0
@@ -83,7 +83,7 @@ async function packDocs (suffix) {
   return [...await pack.getDocuments()].sort((a, b) => a.id.localeCompare(b.id, 'en'))
 }
 
-function reservedTokens (chron) {
+export function reservedTokens (chron) {
   const words = [
     ...game.actors.map(a => a.name),
     ...chron.reservedNames.split(/[,;\n]/)
@@ -91,7 +91,7 @@ function reservedTokens (chron) {
   return new Set(words)
 }
 
-function makeName (gender, rand, reserved) {
+export function makeName (gender, rand, reserved) {
   const firsts = FIRST_NAMES[gender].filter(n => !reserved.has(n.toLocaleLowerCase('pt-BR')))
   const lasts = SURNAMES.filter(n => !reserved.has(n.toLocaleLowerCase('pt-BR')))
   const first = rand(firsts.length ? firsts : FIRST_NAMES[gender])
@@ -100,13 +100,13 @@ function makeName (gender, rand, reserved) {
   return { first, last, full: `${first} ${last}` }
 }
 
-function date (year, rand) {
+export function date (year, rand) {
   const d = String(rand(range(1, 28))).padStart(2, '0')
   const m = String(rand(range(1, 12))).padStart(2, '0')
   return `${d}/${m}/${year}`
 }
 
-function attributeLabel (key) {
+export function attributeLabel (key) {
   const i18n = `WOD5E.AttributesList.${key.charAt(0).toUpperCase()}${key.slice(1)}`
   return game.i18n.has(i18n) ? game.i18n.localize(i18n) : displayLabel(key)
 }
@@ -125,7 +125,8 @@ function excludedCategory (doc) {
 }
 
 // Pode comprar `points` pontos (a mais) neste item? Devolve o motivo da recusa, ou null.
-function purchaseProblem (actor, doc, points) {
+// `ignoreRestrictions`: tipos de restrição a ignorar (ex.: 'ghoulOnly' ao criar um Carniçal).
+export function purchaseProblem (actor, doc, points, { ignoreRestrictions = [] } = {}) {
   if (!doc || doc.type !== 'feature') return 'item inexistente'
   if (excludedCategory(doc)) return 'categoria fora da criação'
   const existing = actor.items.find(i => i.type === 'feature' && i.name === doc.name)
@@ -135,7 +136,7 @@ function purchaseProblem (actor, doc, points) {
   const block = chargenPurchaseBlock(actor, doc)
   if (block) return block
   if (!existing) {
-    const restrictions = checkRestrictions(actor, flagsOf(doc).restrictions ?? [])
+    const restrictions = checkRestrictions(actor, (flagsOf(doc).restrictions ?? []).filter(rule => !ignoreRestrictions.includes(rule.type)))
     if (restrictions.length) return restrictions.join(' ')
     if (checkConflicts(actor, doc.name, flagsOf(doc).conflictsWith ?? []).length) return 'conflito'
     if (exclusionConflicts(actor, doc).length) return 'exclusão'
@@ -146,7 +147,7 @@ function purchaseProblem (actor, doc, points) {
   return null
 }
 
-async function buyFeature (actor, doc, points) {
+export async function buyFeature (actor, doc, points) {
   const existing = actor.items.find(i => i.type === 'feature' && i.name === doc.name)
   if (existing) {
     const before = existing.system.points
@@ -163,7 +164,7 @@ async function buyFeature (actor, doc, points) {
 // Compra pacotes inteiros do arquétipo (ex.: Refúgio Base 2 + Biblioteca 1). Se um item do pacote
 // falhar, o pacote é desfeito. O que sobrar é completado com pontos soltos nos itens do arquétipo e,
 // por último, com o sorteio geral (sempre dentro das regras).
-async function buyBudget (actor, docs, packages, budget, kinds, rand, log) {
+export async function buyBudget (actor, docs, packages, budget, kinds, rand, log, purchaseOptions = {}) {
   const find = name => docs.find(d => d.type === 'feature' && d.name === name && kinds.includes(d.system.featuretype))
   let remaining = budget
   for (const pkg of shuffled(packages, rand)) {
@@ -173,7 +174,7 @@ async function buyBudget (actor, docs, packages, budget, kinds, rand, log) {
     let ok = true
     for (const [name, points] of pkg) {
       const doc = find(name)
-      if (!doc || purchaseProblem(actor, doc, points)) { ok = false; break }
+      if (!doc || purchaseProblem(actor, doc, points, purchaseOptions)) { ok = false; break }
       undo.push(await buyFeature(actor, doc, points))
     }
     if (!ok) { for (const fn of undo.reverse()) await fn(); continue }
@@ -183,7 +184,7 @@ async function buyBudget (actor, docs, packages, budget, kinds, rand, log) {
   }
   const preferred = [...new Set(packages.flat().map(([name]) => name))]
   for (let guard = 0; remaining > 0 && guard < 50; guard++) {
-    const options = preferred.map(find).filter(doc => doc && !Number(doc.system.points) && !purchaseProblem(actor, doc, 1))
+    const options = preferred.map(find).filter(doc => doc && !Number(doc.system.points) && !purchaseProblem(actor, doc, 1, purchaseOptions))
     if (!options.length) break
     const doc = rand(options)
     await buyFeature(actor, doc, 1)
@@ -194,7 +195,7 @@ async function buyBudget (actor, docs, packages, budget, kinds, rand, log) {
     const options = docs.filter(doc => doc.type === 'feature' && kinds.includes(doc.system.featuretype)).flatMap(doc => {
       const fixed = Number(doc.system.points) || 0
       const points = fixed || 1
-      return points <= remaining && !purchaseProblem(actor, doc, points) ? [[doc, points]] : []
+      return points <= remaining && !purchaseProblem(actor, doc, points, purchaseOptions) ? [[doc, points]] : []
     })
     if (!options.length) break
     const [doc, points] = rand(options)
@@ -262,7 +263,7 @@ async function concretizePredatorSpecialties (actor, rand) {
   if (changed) await actor.setFlag(ID, 'grantLedger.predator', slot)
 }
 
-async function addFreeSpecialties (actor, archetype, skillOrder, rand) {
+export async function addFreeSpecialties (actor, archetype, skillOrder, rand) {
   const used = new Set(Object.values(actor.system.skills ?? {}).flatMap(s => (s.bonuses ?? []).map(b => b.source.toLocaleLowerCase('pt-BR'))))
   const labelFor = skill => {
     const options = [...(archetype.specialties[skill] ?? []), ...(REQUIRED_SPECIALTY_DEFAULTS[skill] ?? [])].filter(l => !used.has(l.toLocaleLowerCase('pt-BR')))
@@ -399,9 +400,10 @@ async function spendExperience (actor, { total, award, archetype, clanDiscipline
 // ---------------------------------------------------------------- textos
 
 // O nome do Pilar acompanha o gênero da descrição ("mãe idosa", "irmão mais velho"...).
-const PILLAR_FEMININE = /^(dona|antiga|bibliotecária|sobrinha|governanta|irmã|mãe|enfermeira|filha|avó|editora|líder comunitária|freira|esposa)\b/i
-const PILLAR_MASCULINE = /^(irmão|treinador|filho|repórter policial|sobrinho|dono|garçom|juiz|voluntário|brigadista|parceiro|informante|antigo|padre|coveiro|marido)\b/i
-function pillarGender (description) {
+// Sem \b: em JavaScript ele não reconhece o fim de palavras acentuadas ("irmã", "avó").
+const PILLAR_FEMININE = /^(dona|antiga|bibliotecária|sobrinha|governanta|irmã|mãe|enfermeira|filha|avó|editora|líder comunitária|freira|esposa)(?=[\s,-]|$)/i
+const PILLAR_MASCULINE = /^(irmão|treinador|filho|repórter policial|sobrinho|dono|garçom|juiz|voluntário|brigadista|parceiro|informante|antigo|padre|coveiro|marido)(?=[\s,-]|$)/i
+export function pillarGender (description) {
   if (PILLAR_FEMININE.test(description)) return 'f'
   if (PILLAR_MASCULINE.test(description)) return 'm'
   return null
@@ -409,10 +411,16 @@ function pillarGender (description) {
 
 // Pilares: a idade segue o parentesco ({ rel } = relativa à idade real do personagem, como se vivo;
 // { abs } = faixa fixa). Pares impossíveis (Pilar com menos de 16 ou mais de 98 anos) ficam de fora.
-function convictionsHtml (archetype, pcFirst, pcTrueAge, rand, reserved, g) {
-  const ageOf = rule => rule?.rel ? pcTrueAge + rand(range(...rule.rel)) : rand(range(...(rule?.abs ?? [19, 78])))
+// Textos que só fazem sentido para quem morreu ou foi Abraçado (usados para filtrar mortais e carniçais).
+export const UNDEAD_TEXT = /Membros|Sangue|vampir|Abraço|senhor|linhagem|clã|corte|Príncipe|eternidade|morte"|"morte|túmulo|morreu|sumiu|se perdeu|abandono|não envelhecesse|perdesse com a morte/i
+
+export function convictionsHtml (archetype, pcFirst, pcTrueAge, rand, reserved, g, { living = false } = {}) {
+  // Sem faixa no arquétipo, a descrição sugere uma: "veterano", "antigo chefe" e "aposentado" são mais velhos; "estudante", mais novo.
+  const guess = pillar => /veteran|antig[oa] chefe|aposentad|idos/i.test(pillar) ? [45, 78] : /estudante/i.test(pillar) ? [18, 30] : [22, 70]
+  const ageOf = (rule, pillar) => rule?.rel ? pcTrueAge + rand(range(...rule.rel)) : rand(range(...(rule?.abs ?? guess(pillar))))
   const pairs = shuffled(archetype.convictions, rand)
-    .map(([conviction, pillar, rule]) => ({ conviction, pillar, age: ageOf(rule) }))
+    .filter(([, pillar]) => !living || !UNDEAD_TEXT.test(pillar))
+    .map(([conviction, pillar, rule]) => ({ conviction, pillar, age: ageOf(rule, pillar) }))
     .filter(pair => pair.age >= 16 && pair.age <= 98)
   const count = Math.min(rand([1, 2, 3]), pairs.length)
   if (!count) throw new Error('Nenhum Pilar possível para este arquétipo e idade.')
@@ -422,16 +430,16 @@ function convictionsHtml (archetype, pcFirst, pcTrueAge, rand, reserved, g) {
   }).join('')
 }
 
-function tenetsHtml (chron) {
+export function tenetsHtml (chron) {
   return `<p><b>Princípios da Crônica</b> (confirme com o Narrador; Manual Básico p. 172):</p><ul>${chron.tenets.map(t => `<li>${escape(t)}</li>`).join('')}</ul>`
 }
 
-function featureSummary (actor, flaw) {
+export function featureSummary (actor, flaw) {
   return actor.items.filter(i => i.type === 'feature' && (i.system.featuretype === 'flaw') === flaw && i.system.points > 0)
     .map(i => `${i.name} ${dots(i.system.points)}${(i.flags?.[ID]?.grantedPoints ?? 0) > 0 ? ' (concedido)' : ''}`)
 }
 
-function disciplineSummary (actor) {
+export function disciplineSummary (actor) {
   return Object.entries(actor.system.disciplines ?? {}).filter(([, v]) => v.value > 0).map(([id, v]) => {
     const names = actor.items.filter(i => i.type === 'power' && discId(i.system.discipline) === id).map(i => i.name)
     return `${displayLabel(id)} ${dots(v.value)}${names.length ? ` (${names.join(', ')})` : ''}`

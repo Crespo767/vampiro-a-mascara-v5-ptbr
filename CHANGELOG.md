@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.12.1 — Mortais e Carniçais por arquétipos
+
+- **Mortais e Carniçais jogadores** passam a usar os mesmos 12 arquétipos dos Vampiros (`chargen/scripts/auto-mortal.js`): Atributos e Habilidades pelas prioridades do arquétipo, Força de Vontade mínima de 4, Vantagens em pacotes e Defeitos comuns entre mortais (Inimigo, Malquisto, Dependência, Segredo Sombrio, Perseguidores, Infâmia), sempre dentro das pastas permitidas e das exclusões. As regras da ficha não mudam: cotas do Manual Básico, Especializações gratuitas, Humanidade 7, 7 pontos de Vantagens e 2 de Defeitos.
+- **Convicções e Pilares** no campo certo, com os Princípios da Crônica do mundo; os textos de Vampiro (Abraço, senhor, túmulo...) ficam de fora.
+- **Carniçal:** domitor com nome e clã, 1 ponto numa Disciplina do clã escolhida pelo arquétipo e um poder de nível 1 sem Amálgama não cumprido. A idade real passa da aparente pelos anos de serviço, e a biografia conta o Laço de Sangue.
+- Todas as abas preenchidas, como nos Vampiros. O diálogo mostra Arquétipo, Gênero e Pasta também para Mortal e Carniçal.
+- **Pilares:** o nome segue o gênero do parentesco também em palavras acentuadas ("irmã", "avó"), e a idade segue a descrição ("veterano", "antigo chefe", "estudante").
+- Personagem do Narrador continua no modelo simplificado.
+
 ## 1.12.0 — Criação automática de Vampiros por arquétipos
 
 O gerador de Vampiros fazia fichas válidas, mas incoerentes: tudo era sorteado de forma independente (um Brujah com Determinação 1 e Força de Vontade 3, Vantagens espalhadas em sete itens de 1 ponto) e várias abas ficavam vazias. Ele foi refeito (`chargen/scripts/auto-vampire.js`).
