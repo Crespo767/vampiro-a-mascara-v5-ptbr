@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.12.4 — Retratos dos Antagonistas do Manual Básico
+
+- **Retratos (ficha e token) para os 23 PdNs do Manual Básico** no compêndio Antagonistas, no mesmo estilo pintado dos 5 do Guia do Jogador, em `assets/antagonistas/` (WebP de 512 px). Gerados localmente com Qwen-Image 2512 (Apache 2.0); são imagens feitas para o módulo, não arte dos livros. Os 28 Antagonistas agora têm retrato.
+
 ## 1.12.3 — Antagonistas do Manual Básico
 
 - **O compêndio "Antagonistas do Guia do Jogador" passa a se chamar "Antagonistas"** e agora tem uma pasta por livro. O id interno do pacote não mudou, então links e mundos que já usam o compêndio continuam funcionando.
