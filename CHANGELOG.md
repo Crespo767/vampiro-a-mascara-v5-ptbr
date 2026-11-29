@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.13.0 — Antagonistas de Caçador: A Revanche
+
+- **Nova pasta "Caçador: A Revanche" no compêndio Antagonistas, com 33 PdNs** do Livro Básico de Caçador, conferidos na imagem das páginas:
+  - **Ameaças Sobrenaturais (cap. 6, p. 169–208):** Efraín, o Vampiro Luminoso; La Celestina, o Manequim Sangrento; Vampiro Hari, Humano Hari e Mastim Caçador; Presa Lascada; Almofadinha (Sharp); Armeria (Derek Kopell); Kieren Gray; os Coiotes de Coyotizán; a Garota Perdida de Little Baguio; a Assombração da Casinha; os Fantasmas do Santan Plaza; Will Foster, o Capitão Ardente; e Johnny Sweets.
+  - **Antagonistas das Orgs (cap. 7, p. 268–270):** Operativo da Divisão de Assuntos Especiais, Comando do IAO, Executivo de Aquisição de Ativos da Monster-X, Procurador do Arcanum, Projecionista do Projeto Orfeu, Radical do SOG e Mão de Pântano.
+  - **Outros Antagonistas Comuns (p. 271–273):** Investigador de Polícia, Criminoso, Clérigo, Carniçal e 7 animais.
+- Ficha de PdN com a **Dificuldade Geral** do livro (Normal / Mais Forte), as Paradas de Dados Padrão e Excepcionais, a Vitalidade e a Força de Vontade. As notas trazem as regras do bloco (Notas/Outras Características, Trunfos), as especializações das Paradas Excepcionais, as características gerais de vampiro e de lobisomem (p. 169 e 179) onde se aplicam, a página e onde ler metas, aparência e ganchos. Uma frase de apresentação, marcada como "Resumo do módulo", abre cada ameaça.
+- Lobisomens com duas formas (Presa Lascada e Almofadinha) usam os valores da forma de batalha; os da outra forma ficam nas notas.
+
 ## 1.12.5 — Antagonistas do Manual Básico sem retratos
 
 - **Os retratos da 1.12.4 saíram.** Foram reprovados; os 23 PdNs do Manual Básico voltam ao ícone padrão até haver retratos aprovados. Os 5 do Guia do Jogador continuam com os seus.
