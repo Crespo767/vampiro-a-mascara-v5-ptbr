@@ -1,5 +1,18 @@
 # Histórico de versões
 
+## 1.14.0 — Antagonistas de Lobisomem: O Apocalipse
+
+- **Nova pasta "Lobisomem: O Apocalipse" no compêndio Antagonistas, com 79 PdNs** do cap. 9 "Aliados e Antagonistas" do Livro Básico de Lobisomem (p. 245–293), conferidos na imagem de cada página:
+  - **Espíritos (25):** Asclépida, Furor Mordaz, Gestalt Dissonante, Drattosi, Furmasete, Ooralath, Psicomaquia, Bando Necrófago, Esguio, Haríolo, Buraco Wyrmiano, Nexorreptante, Aranha-do-Padrão, Espírito-Máquina, Espírito de Máquina Pensante, Eco, Inominável, Serpentino, Elemental, Engrete, Espírito-Animal, Filho da Clareira, Luno, Ligerete e Vândalo.
+  - **Humanos possuídos, fomori e mortais (34):** Asclépida, Gestalt, Drattosi (Monte de Lixo), Furmasete (Animal possuído), Massa Cendrada (Infeliz), Ooralath (Turba), Psicomaquia, Bando Necrófago (Infeliz), Esguio, Nexorreptante (Trambolho), Brucutu, Retalhador Desfigurado, Homem Oco, Sangue-ruim, Sereia Ecoativista, Gafanhoto Voraz, Capataz de Fazenda Industrial, Integrante da Seleção 23, Diretora Executiva Munroe, Especialista em Contramedidas, Guarda de Segurança da Panorama, Especialista em Caixa Letal e Técnico em Vigilância (IAO), Atirador de Elite do Projeto Crepúsculo, Policial da Ronda, Investigador de Polícia, Policial do Choque, Criminoso, Clero, Vlad Vaporzinho, Conde Orlok, Mago, Fantasma Irrequieto e Feérico Irracional.
+  - **Garous (10):** Batedor Sorrateiro, Saqueador de Caerns, Cantor de Nênias (Dançarinos da Espiral Negra), Ragabash Gaiato, Theurge Vingativo, Ahroun Berserk, Philodox que Busca o Caminho, Licantropo Degenerado, Fera Amaldiçoada e Resquício Faminto.
+  - **Metamorfos insólitos (2):** Metamorfo Corvo e Metamorfo Aranha.
+  - **Animais (8):** Lobo, Ave de Rapina, Cão de Guarda, Cavalo, Grande Felino, Morcego (Grande), Rato e Urso.
+- Espíritos usam a ficha de espírito: o **Poder** fica na ficha com o valor mais baixo da faixa do livro (a faixa está nas notas), e as Paradas Excepcionais com número absoluto (Briga 5, Percepção 8 etc.). Os bônus "+N" das Paradas Excepcionais ficam nas notas. Humanos, animais e garous usam a ficha de PdN, com Dificuldade Geral, Paradas de Dados Padrão e Excepcionais, Vitalidade e Força de Vontade. Os Dons ficam nas notas. Os dois vampiros (Vlad Vaporzinho e Conde Orlok) usam a ficha de PdN do tipo Vampiro, como os do Caçador.
+- As notas trazem as características de cada bloco (Notas / Outras Características) com as correções do OCR, e a página de origem. As descrições narrativas dos espíritos e dos grupos (p. 245–293) não foram copiadas; as páginas estão na fonte.
+- **Números que o OCR tinha errado:** o OCR lia **S** no lugar de **5** em 14 paradas e atributos (ex.: "Mentais S", "Força de Vontade S", "Vitalidade S" e "Vitalidade (Ampliada) S"); lia **l** no lugar de **1** em "Sociais l" (Cão de Guarda e Cão de Ataque); e lia **+S** no bônus máximo do Gafanhoto Voraz (o certo é +5). Os valores conferidos na imagem são os usados. Também "+O" no lugar de "+0" nas notas de dano.
+- **Ordem das pastas dos Antagonistas:** o compêndio passa a abrir com as pastas na ordem dos livros (Manual Básico, Guia do Jogador, Lobisomem, Caçador), e não em ordem alfabética. O Foundry guarda o modo de ordenação como preferência de cada usuário; o módulo só define o modo manual se a pessoa ainda não tiver escolhido um, e o botão de ordenar do compêndio continua funcionando.
+
 ## 1.13.0 — Antagonistas de Caçador: A Revanche
 
 - **Nova pasta "Caçador: A Revanche" no compêndio Antagonistas, com 33 PdNs** do Livro Básico de Caçador, conferidos na imagem das páginas:
