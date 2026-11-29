@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.1 — Resumos e Características Fomorianas nos Antagonistas de Lobisomem
+
+- **Os 79 PdNs de Lobisomem ganharam uma frase de apresentação**, marcada como "Resumo do módulo", como os do Caçador. Ela é escrita a partir do texto do livro e diz em uma linha o que é cada espírito, fomor, agente ou criatura; o texto completo continua na página indicada.
+- **Quadro "Outras Características Fomorianas" (p. 266–267)** nas notas dos 6 fomori da seção (Brucutu, Retalhador Desfigurado, Homem Oco, Sangue-ruim, Sereia Ecoativista e Gafanhoto Voraz): À Prova de Queimaduras, Arroubo da Morte, Colapso Explosivo, Delírio, Garras, Grito Estridente, Imenso, Incubadora, Marca da Espiral, Ressurreição, Tenacidade, Tentáculos, Troca de Rostos e Vômito Cáustico, conferidos na imagem da página (o OCR lia "temor" no lugar de "fomor").
+
 ## 1.14.0 — Antagonistas de Lobisomem: O Apocalipse
 
 - **Nova pasta "Lobisomem: O Apocalipse" no compêndio Antagonistas, com 79 PdNs** do cap. 9 "Aliados e Antagonistas" do Livro Básico de Lobisomem (p. 245–293), conferidos na imagem de cada página:
