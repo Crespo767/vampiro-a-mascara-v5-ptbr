@@ -171,11 +171,33 @@ function buildEffectsObject(effects) {
  * data on the condition itself (e.g. Toughness's stored damage-reduction
  * rating - see damage-application.js).
  */
-export async function applyStatusCondition(actor, { name, note, img, bonuses, effects, flags }) {
-  if (!actor) return null
+// Fila por ator + condição: dois ganchos disparados pela mesma mudança
+// (updateActor e createItem, por exemplo) chamavam applyStatusCondition ao
+// mesmo tempo, ambos viam "nenhuma condição" e cada um criava a sua.
+const conditionQueue = new Map()
+function queued(actor, name, fn) {
+  const key = `${actor.uuid}|${name}`
+  const run = (conditionQueue.get(key) ?? Promise.resolve()).catch(() => {}).then(fn)
+  conditionQueue.set(key, run)
+  run.finally(() => { if (conditionQueue.get(key) === run) conditionQueue.delete(key) }).catch(() => {})
+  return run
+}
 
+export async function applyStatusCondition(actor, data) {
+  if (!actor) return null
+  return queued(actor, data.name, () => applyStatusConditionNow(actor, data))
+}
+
+async function applyStatusConditionNow(actor, { name, note, img, bonuses, effects, flags }) {
   const label = conditionLabel(name)
-  const existing = actor.items.find((i) => isConditionNamed(i, name))
+  const [existing, ...duplicates] = actor.items.filter((i) => isConditionNamed(i, name))
+  if (duplicates.length) {
+    try {
+      await actor.deleteEmbeddedDocuments('Item', duplicates.map((i) => i.id))
+    } catch (err) {
+      console.warn(`${MODULE_ID} | Duplicate "${name}" conditions were already removed`, err)
+    }
+  }
   if (existing) {
     const updates = {}
     if (note) updates['system.description'] = note
@@ -210,7 +232,10 @@ export async function applyStatusCondition(actor, { name, note, img, bonuses, ef
 // ActiveEffect).
 export async function removeStatusCondition(actor, name) {
   if (!actor) return
+  return queued(actor, name, () => removeStatusConditionNow(actor, name))
+}
 
+async function removeStatusConditionNow(actor, name) {
   if (TOKEN_ICON_CONDITIONS[name]) {
     const id = statusIdFor(name)
     if (actor.statuses?.has(id)) await actor.toggleStatusEffect(id, { active: false })

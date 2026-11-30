@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.2 — Condições automáticas sem cópias duplicadas
+
+- **Corrigida a Resiliência (e outras condições automáticas) entrando duas vezes na ficha.** Quando uma mesma mudança disparava duas sincronizações ao mesmo tempo (por exemplo, a criação automática de personagem comprando Fortitude 3 com XP), as duas viam a ficha sem a condição e cada uma criava a sua. Uma Salubri com Vigor 3 e Fortitude 3 ficava com Vitalidade 11 em vez de 9. Agora as chamadas para a mesma condição do mesmo personagem esperam uma pela outra.
+- Fichas que já têm a condição repetida se corrigem sozinhas: na próxima vez que a condição for aplicada, as cópias extras são apagadas.
+
 ## 1.14.1 — Resumos e Características Fomorianas nos Antagonistas de Lobisomem
 
 - **Os 79 PdNs de Lobisomem ganharam uma frase de apresentação**, marcada como "Resumo do módulo", como os do Caçador. Ela é escrita a partir do texto do livro e diz em uma linha o que é cada espírito, fomor, agente ou criatura; o texto completo continua na página indicada.
