@@ -53,13 +53,13 @@ const PASSIVE_POWERS = {
   resilience: {
     conditionName: 'Resilience',
     rating: fortitudeRating,
-    note: (rating) => `<p><em>Gerenciado automaticamente por vtm5e-automation. Adiciona seu valor atual de Fortitude (${rating}) à Vitalidade máxima. Recalculado automaticamente se Fortitude mudar.</em></p>`,
+    note: (rating) => `<p><em>Adiciona seu valor atual de Fortitude (${rating}) à Vitalidade máxima. Recalculado automaticamente se Fortitude mudar.</em></p>`,
     build: (rating) => ({ effects: [{ keys: ['system.health.max'], intValue: rating }] })
   },
   'unswayable mind': {
     conditionName: 'Unswayable Mind',
     rating: fortitudeRating,
-    note: (rating) => `<p><em>Gerenciado automaticamente por vtm5e-automation. Adiciona seu valor atual de Fortitude (${rating}) como dados extras para resistir a coerção, intimidação, sedução ou influência mental sobrenatural (Dominação, Presença). O efeito é aproximado como bônus em testes de Autocontrole e Determinação, a parada de resistência mais comum no livro básico. As paradas de resistência a Disciplinas variam conforme o poder, então nem todas as combinações são cobertas. Recalculado automaticamente se Fortitude mudar.</em></p>`,
+    note: (rating) => `<p><em>Adiciona seu valor atual de Fortitude (${rating}) como dados extras para resistir a coerção, intimidação, sedução ou influência mental sobrenatural (Dominação, Presença). O efeito é aproximado como bônus em testes de Autocontrole e Determinação, a parada de resistência mais comum no livro básico. As paradas de resistência a Disciplinas variam conforme o poder, então nem todas as combinações são cobertas. Recalculado automaticamente se Fortitude mudar.</em></p>`,
     build: (rating) => ({
       bonuses: [{ source: 'Mente Inescrutável', value: String(rating), paths: ['attributes.composure', 'attributes.resolve'], displayWhenInactive: false, activeWhen: ALWAYS_ON }]
     })
@@ -105,7 +105,7 @@ const ROUSE_GATED_POWERS = {
     grant: (actor, img, rating) => applyStatusCondition(actor, {
       name: 'Toughness',
       img,
-      note: `<p><em>Gerenciado automaticamente por vtm5e-automation. Reduz o dano Superficial à Vitalidade recebido pelo seu valor de Fortitude (${rating}) até o fim da cena (pelas regras, o dano de um ataque não pode ser reduzido abaixo de 1). Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
+      note: `<p><em>Reduz o dano Superficial à Vitalidade recebido pelo seu valor de Fortitude (${rating}) até o fim da cena (pelas regras, o dano de um ataque não pode ser reduzido abaixo de 1). Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
       flags: { toughnessReduction: rating }
     }),
     successNote: (rating) => `dano Superficial recebido reduzido em ${rating} nesta cena`
@@ -117,7 +117,7 @@ const ROUSE_GATED_POWERS = {
     grant: (actor, img, rating) => applyStatusCondition(actor, {
       name: 'Defy Bane',
       img,
-      note: `<p><em>Gerenciado automaticamente por vtm5e-automation. Até ${rating} pontos de dano Agravado à Vitalidade recebidos são convertidos em Superficial até o fim da cena; esse limite vale para a cena inteira. Pelas regras, esse dano convertido não pode ser curado até o fim da cena. Controle isso manualmente. Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
+      note: `<p><em>Até ${rating} pontos de dano Agravado à Vitalidade recebidos são convertidos em Superficial até o fim da cena; esse limite vale para a cena inteira. Pelas regras, esse dano convertido não pode ser curado até o fim da cena. Controle isso manualmente. Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
       flags: { defyBaneBudget: rating }
     }),
     successNote: (rating) => `até ${rating} pontos de dano Agravado serão convertidos em Superficial nesta cena`
@@ -129,7 +129,7 @@ const ROUSE_GATED_POWERS = {
     grant: (actor, img, rating) => applyStatusCondition(actor, {
       name: 'Prowess',
       img,
-      note: `<p><em>Gerenciado automaticamente por vtm5e-automation. Adiciona seu valor de Potência (${rating}) a testes baseados em Força até o fim da cena. O efeito deste poder sobre dano desarmado ainda não é automatizado. Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
+      note: `<p><em>Adiciona seu valor de Potência (${rating}) a testes baseados em Força até o fim da cena. O efeito deste poder sobre dano desarmado ainda não é automatizado. Clique com o botão direito no ícone do token ou exclua o item para encerrar antes.</em></p>`,
       bonuses: [{ source: 'Poderio', value: String(rating), paths: ['attributes.strength'], displayWhenInactive: false, activeWhen: ALWAYS_ON }]
     }),
     successNote: (rating) => `+${rating} dados em testes baseados em Força nesta cena`
@@ -162,13 +162,13 @@ const TOGGLE_POWERS = {
   daunt: {
     conditionName: 'Daunt',
     rating: presenceRating,
-    note: (rating) => `<p><em>Gerenciado automaticamente por vtm5e-automation. Enquanto ativo, adiciona seu valor de Presença (${rating}) a testes de Intimidação. O número de dados é fixado na ativação; reative se Presença mudar. Pelas regras, quem atacar você também deve passar antes em um teste de Determinação + Autocontrole (Dificuldade 2), e Fascínio e Amedrontar não podem ser usados juntos. Controle ambos manualmente. Clique novamente em Amedrontar ou com o botão direito no ícone do token para encerrar.</em></p>`,
+    note: (rating) => `<p><em>Enquanto ativo, adiciona seu valor de Presença (${rating}) a testes de Intimidação. O número de dados é fixado na ativação; reative se Presença mudar. Pelas regras, quem atacar você também deve passar antes em um teste de Determinação + Autocontrole (Dificuldade 2), e Fascínio e Amedrontar não podem ser usados juntos. Controle ambos manualmente. Clique novamente em Amedrontar ou com o botão direito no ícone do token para encerrar.</em></p>`,
     build: (rating) => [{ source: 'Amedrontar', value: String(rating), paths: ['skills.intimidation'], displayWhenInactive: false, activeWhen: ALWAYS_ON }]
   },
   'eyes of the beast': {
     conditionName: 'Eyes of the Beast',
     rating: () => 2,
-    note: () => '<p><em>Gerenciado automaticamente por vtm5e-automation. Concede +2 dados em testes de Intimidação enquanto ativo. Essa aplicação simplifica a regra, que vale apenas contra mortais; use seu julgamento contra outros alvos. Pelas regras, também permite enxergar no escuro e ignorar penalidades de visão pela escuridão. Esse efeito não é automatizado; resolva-o na narrativa. Clique novamente ou com o botão direito no ícone do token para encerrar.</em></p>',
+    note: () => '<p><em>Concede +2 dados em testes de Intimidação enquanto ativo. Essa aplicação simplifica a regra, que vale apenas contra mortais; use seu julgamento contra outros alvos. Pelas regras, também permite enxergar no escuro e ignorar penalidades de visão pela escuridão. Esse efeito não é automatizado; resolva-o na narrativa. Clique novamente ou com o botão direito no ícone do token para encerrar.</em></p>',
     build: () => [{ source: 'Olhos da Besta', value: '2', paths: ['skills.intimidation'], displayWhenInactive: false, activeWhen: ALWAYS_ON }]
   }
 }

@@ -224,6 +224,48 @@ async function applyStatusConditionNow(actor, { name, note, img, bonuses, effect
   return created
 }
 
+// [vtm5e-ptbr] As descrições geradas pela automação começavam com
+// "Gerenciado automaticamente por vtm5e-automation." (até a 1.14.5). O texto
+// novo já sai sem isso; aqui os itens que já estão nas fichas são limpos uma
+// vez ao carregar o mundo (só o Mestre grava; atores do mundo e tokens não
+// vinculados das cenas).
+const MANAGED_NOTE_FIXES = [
+  [/Gerenciado automaticamente por vtm5e-automation\.\s*/g, ''],
+  [/Gerenciado automaticamente por vtm5e-automation:\s*é removido/g, 'É removido automaticamente'],
+  [/Gerenciado automaticamente pela automação VtM5e;\s*apenas visual\./g, 'Apenas visual.']
+]
+
+export function stripManagedNote (html) {
+  if (typeof html !== 'string' || !html.includes('Gerenciado automaticamente')) return html
+  return MANAGED_NOTE_FIXES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), html)
+}
+
+export function registerManagedNoteCleanup () {
+  Hooks.once('ready', async () => {
+    if (!game.user.isGM) return
+    const actors = new Set(game.actors)
+    for (const scene of game.scenes) {
+      for (const token of scene.tokens) {
+        if (!token.actorLink && token.actor) actors.add(token.actor)
+      }
+    }
+    for (const actor of actors) {
+      const updates = []
+      for (const item of actor.items) {
+        const description = item.system?.description
+        const cleaned = stripManagedNote(description)
+        if (cleaned !== description) updates.push({ _id: item.id, 'system.description': cleaned })
+      }
+      if (!updates.length) continue
+      try {
+        await actor.updateEmbeddedDocuments('Item', updates)
+      } catch (err) {
+        console.warn(`${MODULE_ID} | Não foi possível limpar as notas de automação de ${actor.name}`, err)
+      }
+    }
+  })
+}
+
 // Deletes a named condition item (if present) and, for token-icon
 // conditions, clears the matching status effect first - see
 // registerConditionSync above for why removal order matters (toggling the

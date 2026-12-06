@@ -17,7 +17,7 @@ async function syncFrenzyVisual(actor) {
     await applyStatusCondition(actor, {
       name: FRENZY_CONDITION_NAME,
       img: 'icons/creatures/abilities/mouth-teeth-sharp-red.webp',
-      note: '<p><em>Gerenciado automaticamente pela automação VtM5e; apenas visual. Reflete o estado de frenesi do sistema, controlado pelos botões de iniciar e encerrar frenesi da ficha. Não afeta os dados. Se o ícone ficar fora de sincronia, clique nele com o botão direito para removê-lo.</em></p>'
+      note: '<p><em>Apenas visual. Reflete o estado de frenesi do sistema, controlado pelos botões de iniciar e encerrar frenesi da ficha. Não afeta os dados. Se o ícone ficar fora de sincronia, clique nele com o botão direito para removê-lo.</em></p>'
     })
   } else {
     await removeStatusCondition(actor, FRENZY_CONDITION_NAME)

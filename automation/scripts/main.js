@@ -11,7 +11,7 @@ import { canActorRouse } from './rouse-guard.js'
 import { registerPrivilegedWriteRelay } from './privileged-write-relay.js'
 import { registerRepairResolution } from './repair.js'
 import { registerGenericBestialFailure } from './bestial-failure.js'
-import { registerConditionStatusEffects, registerConditionSync } from './condition-application.js'
+import { registerConditionStatusEffects, registerConditionSync, registerManagedNoteCleanup } from './condition-application.js'
 import { registerPowerEffects, rollPower } from './power-effects.js'
 import { registerFrenzyVisual } from './frenzy-visual.js'
 import { rollBasicPool } from './basic-rolls.js'
@@ -34,6 +34,7 @@ Hooks.once('init', () => {
   registerGenericBestialFailure()
   registerConditionStatusEffects()
   registerConditionSync()
+  registerManagedNoteCleanup()
   registerPowerEffects()
   registerFrenzyVisual()
   registerSourceMessageCleanup(MODULE_ID)

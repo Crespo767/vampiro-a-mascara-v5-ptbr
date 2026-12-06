@@ -579,7 +579,7 @@ async function setAttackModifiers(actor, selector, bonusEntries) {
   if (existingCondition || newBonuses.length > 0) {
     await applyStatusCondition(actor, {
       name: TEMP_MODIFIER_CONDITION_NAME,
-      note: '<p><em>Gerenciado automaticamente por vtm5e-automation: é removido após o próximo teste com arma. Se permanecer, pode ser excluído manualmente.</em></p>',
+      note: '<p><em>É removido automaticamente após o próximo teste com arma. Se permanecer, pode ser excluído manualmente.</em></p>',
       bonuses: [...existingBonuses, ...newBonuses]
     })
   }
@@ -611,7 +611,7 @@ export async function readyWeapon(actor, weaponItem) {
 
   await applyStatusCondition(actor, {
     name: TEMP_MODIFIER_CONDITION_NAME,
-    note: '<p><em>Gerenciado automaticamente por vtm5e-automation: é removido após o próximo teste com arma. Se permanecer, pode ser excluído manualmente.</em></p>',
+    note: '<p><em>É removido automaticamente após o próximo teste com arma. Se permanecer, pode ser excluído manualmente.</em></p>',
     bonuses: [
       ...existingBonuses,
       {

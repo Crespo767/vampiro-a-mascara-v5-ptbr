@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.6 — Descrições sem aviso de automação e ficha sem faixa de tipo
+
+- **Removida a frase "Gerenciado automaticamente por vtm5e-automation."** do início das descrições que a automação cria (Mente Inescrutável, Resiliência e outros poderes automatizados, munição retirada e frenesi). As condições que já estão nas fichas são limpas sozinhas quando o Mestre carrega o mundo, inclusive as de tokens não vinculados nas cenas.
+- **Escondida a faixa com o tipo de ficha** (Vampiro, Carniçal, Mortal, Caçador, Lobisomem) no rodapé das fichas do módulo, que só ocupava espaço.
+
 ## 1.14.5 — Condições: informações no nome
 
 - **Clicar no nome de uma Condição abre um quadro com as informações dela** (ícone, nome e descrição), logo abaixo do nome. Fecha no X, com Esc, clicando fora, clicando no nome de novo ou fechando a ficha. Condições suprimidas mostram o aviso de que estão sem efeito.

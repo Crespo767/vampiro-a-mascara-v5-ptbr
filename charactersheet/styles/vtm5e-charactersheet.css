@@ -353,6 +353,13 @@
   color: #fff !important;
 }
 
+/* [vtm5e-ptbr] A faixa com o tipo de ficha (Vampiro, Carniçal...) ocupava
+   espaço útil no rodapé de todas as fichas do módulo; fica escondida. As
+   cores acima continuam valendo se ela voltar a ser exibida. */
+.actor.sheet.vampire:not(.spc):not(.group) .sheet-banner {
+  display: none !important;
+}
+
 .actor.sheet.vampire:not(.spc):not(.group).ghoul .sheet-banner {
   background-color: #6a5acd !important;
   color: #fff !important;

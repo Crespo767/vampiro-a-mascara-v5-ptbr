@@ -4,6 +4,8 @@
 // logo abaixo dele, com a descrição da condição. Fecha clicando fora, no X,
 // com Esc, clicando no nome de novo ou fechando a ficha.
 
+import { stripManagedNote } from '../../automation/scripts/condition-application.js'
+
 let openInfo = null // { element, anchor, itemUuid, cleanup }
 
 function escapeHtml (text) {
@@ -44,7 +46,7 @@ async function showConditionInfo (app, anchor) {
   game.tooltip?.deactivate?.()
 
   const TextEditor = foundry.applications.ux.TextEditor.implementation
-  const description = await TextEditor.enrichHTML(item.system.description ?? '', {
+  const description = await TextEditor.enrichHTML(stripManagedNote(item.system.description ?? ''), {
     relativeTo: item,
     secrets: item.isOwner,
     rollData: item.getRollData?.() ?? {}
