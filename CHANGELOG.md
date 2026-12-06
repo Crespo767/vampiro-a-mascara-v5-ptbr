@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.14.10 — Revisão de espaçamentos da ficha
+
+- **Atributos e Habilidades:** o mesmo espaço antes de cada bloco (Atributos, Habilidades, Condições, Rolagens Personalizadas) e entre cada título e o seu conteúdo. Os botões de busca e "+" de Condições e de Rolagens Personalizadas viraram botões maiores, separados entre si e da lista.
+- **Vantagens e Defeitos:** o nome ocupa a primeira linha do cartão inteira, sem cortes ("Segredo S..."), e as bolinhas e os ícones ficam na segunda linha, sem quebrar.
+- **Notas:** os quadros de Notas Públicas e Privadas ocupam a altura toda da aba, em vez de uma caixa pequena com rolagem.
+- Vale para todas as fichas do módulo.
+
 ## 1.14.9 — Atributos e Habilidades alinhados
 
 - **Atributos e Habilidades alinhados:** os quadros de Físicos, Sociais e Mentais agora têm a mesma largura e ficam exatamente sob os seus títulos. As colunas de Atributos e de Habilidades também ficam alinhadas entre si (antes cada coluna tinha a largura do nome mais longo, e títulos e quadros ficavam deslocados).

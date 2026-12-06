@@ -1701,3 +1701,141 @@
   margin-left: 0 !important;
   margin-right: 0 !important;
 }
+
+/* [vtm5e-ptbr] Revisão de espaçamentos (1.14.10).
+   Aba Atributos e Habilidades: o mesmo respiro entre todos os blocos
+   (Atributos, Habilidades, Condições, Rolagens Personalizadas) e entre o
+   título de cada bloco e o seu conteúdo. Antes o título "Habilidades"
+   ficava a 6 px dos quadros de Atributos, e os demais a 14-19 px. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll {
+  gap: 20px;
+  padding-top: 12px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .resource-header {
+  margin: 0 0 8px !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .skills-attributes > .resource-header ~ .resource-header {
+  margin-top: 20px !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Botões de busca e "+" de Condições e Rolagens Personalizadas: eram ícones
+   de 14 px colados um no outro e na lista. Agora são botões de 28 px com
+   espaço entre eles e acima, no mesmo estilo discreto da ficha. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .flex-group-center {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 !important;
+  margin: 10px 0 0 !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .flex-group-center > :is(a, button) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px;
+  color: var(--vtm5e-cs-text-dim) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--vtm5e-cs-border) !important;
+  border-radius: 3px;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .flex-group-center > :is(a, button):hover {
+  color: var(--vtm5e-cs-red-bright) !important;
+  border-color: var(--vtm5e-cs-red-mid) !important;
+}
+/* Lista vazia (ex.: nenhuma Rolagem Personalizada): sem margem sobrando. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .items-list:empty + .flex-group-center {
+  margin-top: 0 !important;
+}
+
+/* Vantagens e Defeitos: em 4 colunas, nome, bolinhas e 4 ícones numa linha
+   só cortavam o nome ("Segredo S...") e quebravam as bolinhas em duas
+   linhas. Agora o nome ocupa a primeira linha inteira (quebrando se
+   precisar) e bolinhas + ícones vão na segunda. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-expand-summary {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  column-gap: 10px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-power-name {
+  flex: 1 0 100%;
+  order: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-mf-dots {
+  order: 1;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  gap: 3px;
+  width: auto !important;
+  margin: 0 !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-expand-spacer {
+  order: 2;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column :is(.cs-row-icon, .cs-expand-caret) {
+  order: 3;
+}
+
+/* Notas: os dois quadros tinham altura fixa (150 px) e rolavam por dentro,
+   deixando o resto da aba vazio. Agora ocupam a altura da aba. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"].active {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  padding: 12px 16px 16px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"] > .flexrow {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 14px;
+  align-items: stretch;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"] .note-container {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 10px 10px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"] .note-container > .resource {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  margin: 6px 0 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"] .note-container prose-mirror {
+  flex: 1 1 auto;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="notepad"] .note-container prose-mirror .editor-content {
+  flex: 1 1 auto;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0;
+  overflow-y: auto;
+}
