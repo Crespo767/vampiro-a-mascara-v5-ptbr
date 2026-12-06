@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.5 — Condições: informações no nome
+
+- **Clicar no nome de uma Condição abre um quadro com as informações dela** (ícone, nome e descrição), logo abaixo do nome. Fecha no X, com Esc, clicando fora, clicando no nome de novo ou fechando a ficha. Condições suprimidas mostram o aviso de que estão sem efeito.
+- **Clicar no ícone continua mandando a condição para o chat**, como antes.
+- **Linha da Condição reorganizada:** o nome fica a 10 px do ícone, em negrito, e fica vermelho ao passar o mouse; editar e excluir ficam no canto direito, e não mais no meio da linha. Condições suprimidas aparecem em cinza e riscadas.
+
 ## 1.14.4 — Linha do clã de volta ao lugar
 
 - **Corrigida a linha vermelha abaixo do nome (Clã • Predador, Mestre do Carniçal) saindo do lugar na 1.14.3.** Ela herdava o alinhamento centralizado do wod5e e, com o nome em uma linha só, ia parar no meio ou na ponta direita do cabeçalho. Agora volta a começar alinhada ao nome, logo abaixo dele.

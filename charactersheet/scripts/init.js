@@ -8,6 +8,7 @@ import { onFeed, registerResonanceExpiry } from './feed.js'
 import { bindTraitDecrement } from './shared-context.js'
 import { registerLocalizedSheetRefresh, SHEET_ITEM_LIST_TEMPLATES } from './sheet-refresh.js'
 import { registerExperienceLedger } from './experience-ledger.js'
+import { bindConditionInfo } from './condition-info.js'
 
 const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
 
@@ -175,7 +176,10 @@ function bindHeaderNameResize (app) {
 }
 
 Hooks.on('renderDocumentSheetV2', (app) => {
-  if (app.document instanceof Actor) bindTraitDecrement(app)
+  if (app.document instanceof Actor) {
+    bindTraitDecrement(app)
+    bindConditionInfo(app)
+  }
 
   if (app.document instanceof Actor && app.element?.querySelector('.cs-header .header-profile')) {
     const field = upgradeHeaderName(app.element)
