@@ -637,6 +637,10 @@
   margin: 0;
   min-width: 0;
   align-self: stretch;
+  /* O wod5e centraliza o texto do .name-field; o subtítulo fica alinhado
+     ao início do nome, como antes de entrar no bloco. */
+  text-align: left !important;
+  justify-content: flex-start !important;
 }
 
 /* Domitor/Mentor ocupa o espaço livre em vez dos 160 px fixos. */

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.14.4 — Linha do clã de volta ao lugar
+
+- **Corrigida a linha vermelha abaixo do nome (Clã • Predador, Mestre do Carniçal) saindo do lugar na 1.14.3.** Ela herdava o alinhamento centralizado do wod5e e, com o nome em uma linha só, ia parar no meio ou na ponta direita do cabeçalho. Agora volta a começar alinhada ao nome, logo abaixo dele.
+
 ## 1.14.3 — Nome completo no cabeçalho da ficha
 
 - **O nome do personagem não é mais cortado com reticências no cabeçalho da ficha.** O campo ocupa toda a largura livre ao lado do retrato (antes parava em 230 px), diminui a fonte quando o nome é longo e, se ainda não couber, quebra em duas linhas. "Afonso de Alvarenga — Príncipe (Ventrue)" agora aparece inteiro. O ajuste acompanha o redimensionamento da janela, e Enter continua confirmando o nome.
