@@ -7,15 +7,10 @@
       here - the category appears on its own. --}}
 <section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
     <div class="cs-disc-scroll">
-        <div class="cs-disc-actions">
-            {{#if canEditDisciplines}}
-                <button type="button" data-action="showDiscipline"><i class="fas fa-plus" aria-hidden="true"></i> Adicionar Disciplina</button>
-            {{/if}}
-            <button type="button" data-action="openDisciplineCompendium"><i class="fas fa-book-open" aria-hidden="true"></i> Abrir compêndio</button>
-        </div>
         {{#unless hasVisibleDisciplines}}
-            <p class="cs-disc-empty">Nenhuma Disciplina na ficha. Você pode adicionar uma Disciplina ou arrastar um poder do compêndio.</p>
+            <p class="cs-disc-empty">Nenhuma Disciplina na ficha. Arraste um poder do compêndio para a ficha e a Disciplina dele aparece aqui.</p>
         {{/unless}}
+        <div class="cs-disc-table">
         {{#each disciplines as |discipline discKey|}}
             {{#if discipline.visible}}
                 <div class="cs-disc-group">
@@ -52,30 +47,43 @@
                         </div>
                     </div>
 
+                    {{#if discipline.powers.length}}
+                        <div class="cs-disc-colhead" aria-hidden="true">
+                            <span class="cs-power-level">Nív.</span>
+                            <span class="cs-disc-colhead-name">Poder e custo</span>
+                        </div>
+                    {{else}}
+                        <p class="cs-disc-noitems">Nenhum poder.</p>
+                    {{/if}}
                     {{#each discipline.powers as |power|}}
-                        <div class="cs-expand-row" data-drag="true" data-item-id="{{power.id}}" data-document-uuid="{{power.uuid}}" data-type="Item">
+                        <div class="cs-expand-row cs-disc-row" data-drag="true" data-item-id="{{power.id}}" data-document-uuid="{{power.uuid}}" data-type="Item">
                             <div class="cs-expand-summary" data-action="toggleExpandRow">
-                                {{#if power.system.dicepool}}
-                                    {{#if (isNotEmpty power.system.dicepool)}}
-                                        <a class="cs-row-icon rollable-item" data-action="rollItem" data-item-uuid="{{power.uuid}}" title="{{localize 'WOD5E.RollList.Label'}}">
-                                            <i class="fa-solid fa-dice-d10"></i>
-                                        </a>
-                                    {{/if}}
-                                {{/if}}
-                                <span class="cs-power-name">{{power.name}}</span>
-                                <span class="cs-power-cost">{{power.costText}}</span>
-                                <span class="cs-expand-spacer"></span>
                                 <span class="cs-power-level">{{power.system.level}}</span>
-                                <a class="cs-row-icon" data-action="itemChat" data-item-id="{{power._id}}" title="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
-                                    <i class="fas fa-comment-alt"></i>
-                                </a>
-                                <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{power.id}}" title="{{localize 'WOD5E.Edit'}}">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                                <a class="cs-row-icon" data-action="itemDelete" data-item-id="{{power._id}}" title="{{localize 'WOD5E.Delete'}}">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                                <span class="cs-expand-caret"><i class="fas fa-chevron-down"></i></span>
+                                <span class="cs-disc-power-cell">
+                                    {{#if power.system.dicepool}}
+                                        {{#if (isNotEmpty power.system.dicepool)}}
+                                            <a class="cs-row-icon rollable-item" data-action="rollItem" data-item-uuid="{{power.uuid}}" data-tooltip="{{localize 'WOD5E.RollList.Label'}}">
+                                                <i class="fa-solid fa-dice-d10"></i>
+                                            </a>
+                                        {{/if}}
+                                    {{/if}}
+                                    <span class="cs-disc-power-text">
+                                        <span class="cs-power-name">{{power.name}}</span>
+                                        <span class="cs-power-cost">{{power.costText}}</span>
+                                    </span>
+                                </span>
+                                <span class="cs-mf-row-actions">
+                                    <a class="cs-row-icon" data-action="itemChat" data-item-id="{{power._id}}" data-tooltip="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
+                                        <i class="fas fa-comment-alt"></i>
+                                    </a>
+                                    <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{power.id}}" data-tooltip="{{localize 'WOD5E.Edit'}}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a class="cs-row-icon" data-action="itemDelete" data-item-id="{{power._id}}" data-tooltip="{{localize 'WOD5E.Delete'}}">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                    <span class="cs-expand-caret"><i class="fas fa-chevron-down"></i></span>
+                                </span>
                             </div>
                             <div class="cs-expand-detail">
                                 {{{power.system.enrichedDescription}}}
@@ -96,5 +104,6 @@
                 </div>
             {{/if}}
         {{/each}}
+        </div>
     </div>
 </section>

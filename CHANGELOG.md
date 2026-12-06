@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.14.12 — Disciplinas em tabela
+
+- **Disciplinas em tabela:** cada Disciplina vira uma coluna com moldura, lado a lado, no mesmo estilo de Vantagens e Defeitos. O cabeçalho tem o nome, as bolinhas e os botões (criar poder, rolar, chat) sempre visíveis; cada poder ocupa uma linha com o nível, o nome, o custo logo abaixo e os ícones à direita. Clicar no poder continua abrindo a descrição.
+- Saíram os botões "Adicionar Disciplina" e "Abrir compêndio". Para uma Disciplina aparecer na ficha, arraste um poder dela do compêndio.
+- **Vantagens e Defeitos em ficha estreita:** a tabela passa para 2 colunas (ou 1, em janelas muito estreitas) e os nomes não ficam mais espremidos letra por letra.
+- Vale para todas as fichas do módulo que têm essas abas.
+
 ## 1.14.11 — Vantagens e Defeitos em tabela
 
 - **Vantagens e Defeitos em tabela:** Qualidades, Defeitos, Antecedentes e Favores ficam numa tabela com moldura e divisórias entre as colunas. Cada coluna tem cabeçalho com o número de itens e o botão "+", e cada item ocupa uma linha separada (nome à esquerda; bolinhas e ícones à direita). Coluna vazia mostra "Nenhum item.".
