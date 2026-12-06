@@ -5,7 +5,7 @@ import { CharacterSheetSPCActorSheet } from './spc-actor-sheet.js'
 import { CharacterSheetHunterActorSheet } from './hunter-actor-sheet.js'
 import { CharacterSheetWerewolfActorSheet } from './werewolf-actor-sheet.js'
 import { onFeed, registerResonanceExpiry } from './feed.js'
-import { bindTraitDecrement } from './shared-context.js'
+import { bindTraitDecrement, bindSkillEditContextMenu } from './shared-context.js'
 import { registerLocalizedSheetRefresh, SHEET_ITEM_LIST_TEMPLATES } from './sheet-refresh.js'
 import { registerExperienceLedger } from './experience-ledger.js'
 import { bindConditionInfo } from './condition-info.js'
@@ -178,6 +178,7 @@ function bindHeaderNameResize (app) {
 Hooks.on('renderDocumentSheetV2', (app) => {
   if (app.document instanceof Actor) {
     bindTraitDecrement(app)
+    bindSkillEditContextMenu(app)
     bindConditionInfo(app)
   }
 

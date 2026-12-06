@@ -59,18 +59,14 @@
                     {{#each sortedSkills as |type key|}}
                         <div class="skills stats-list">
                             {{#each type as |skill key|}}
-                                <div class="skill">
+                                {{!-- Clique direito na Habilidade abre a edição (editSkill do wod5e);
+                                      ver bindSkillEditContextMenu em shared-context.js. --}}
+                                <div class="skill"{{#if ../../canEditSkills}} data-skill-edit="{{skill.id}}"{{/if}}>
                                     <div class="resource-label">
-                                        {{#if ../../canEditSkills}}
-                                            <button type="button" class="cs-row-icon cs-sheet-icon-button" data-action="editSkill" data-skill="{{skill.id}}"
-                                                aria-label="Editar {{skill.displayName}}" title="Editar {{skill.displayName}}">
-                                                <i class="fas fa-edit" aria-hidden="true"></i>
-                                            </button>
-                                        {{/if}}
                                         <label for="actor.system.skills.{{skill.id}}.value" class="rollable{{#if skill.bonuses}} specialty-available{{/if}}" data-action="roll" data-value-paths="skills.{{skill.id}}.value"
                                         data-skill="{{skill.id}}" data-select-dialog="true"
                                         data-use-flavor-path="true" data-flavor-path="skills.{{skill.id}}.description" data-macroid="{{skill.macroid}}"
-                                        data-tooltip="{{skill.tooltip}}" data-tooltip-direction="UP">{{skill.displayName}}</label>
+                                        data-tooltip-html="{{skill.tooltip}}{{#if ../../canEditSkills}}<p class='cs-tip-hint'>Clique direito para editar (especializações e descrição).</p>{{/if}}" data-tooltip-direction="UP">{{skill.displayName}}</label>
                                         {{#if hasSpecialties}}
                                             <label class="specialty" title="{{localize "WOD5E.SkillsList.Specialties"}}:{{#each skill.specialtiesList as |bonus|}} {{bonus}}{{#unless @last}},{{/unless}}{{/each}}">S</label>
                                         {{/if}}

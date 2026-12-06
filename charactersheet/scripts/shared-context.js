@@ -37,6 +37,33 @@ export function bindTraitDecrement (app) {
   })
 }
 
+// [vtm5e-ptbr] As Habilidades não têm mais o botão de lápis: o clique
+// direito na linha (fora das bolinhas, que já removem 1 ponto com o clique
+// direito) chama a mesma ação editSkill do wod5e. A linha só recebe
+// data-skill-edit quando a ficha permite editar (canEditSkills).
+const boundSkillEditSheets = new WeakSet()
+
+export function bindSkillEditContextMenu (app) {
+  const root = app.element
+  if (!root || boundSkillEditSheets.has(root)) return
+  boundSkillEditSheets.add(root)
+
+  root.addEventListener('contextmenu', event => {
+    const row = event.target.closest('.skill[data-skill-edit]')
+    if (!row || !root.contains(row) || event.target.closest('[data-decrease-trait], .resource-value, input')) return
+    const action = app.options.actions?.editSkill
+    const handler = typeof action === 'function' ? action : action?.handler
+    if (!handler || !app.isEditable) return
+
+    event.preventDefault()
+    event.stopPropagation()
+    game.tooltip?.deactivate?.()
+    const target = row.querySelector('label[data-skill]') ?? row
+    target.dataset.skill ??= row.dataset.skillEdit
+    handler.call(app, event, target)
+  })
+}
+
 export const FEATURE_COLUMNS = [
   { key: 'merit', label: 'Qualidades' },
   { key: 'flaw', label: 'Defeitos' },

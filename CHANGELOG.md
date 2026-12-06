@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.14.8 — Editar Habilidade com o clique direito
+
+- **Habilidades sem o botão de lápis:** a edição (especializações e descrição) agora abre com o **clique direito no nome da Habilidade**. Cada Habilidade passa a ocupar uma linha só, como os Atributos, e a aba fica mais compacta.
+- O clique esquerdo no nome continua rolando a Habilidade, e o clique direito nas bolinhas continua removendo 1 ponto.
+- O quadro da Habilidade (ao passar o mouse) mostra a dica do clique direito para quem pode editar a ficha.
+- Vale para todas as fichas do módulo.
+
 ## 1.14.7 — Quadros do cabeçalho revisados pelo livro
 
 - **Quadros novos em Vitalidade e Força de Vontade**, no cabeçalho de todas as fichas do módulo, com a regra de cada trilha (Manual Básico, p. 126–127 e 157–158): de onde vem o valor, como o dano é marcado, o que acontece com a trilha cheia e, na Força de Vontade, para que serve gastar pontos. A dica de clique (+1/−1 caixa) foi para dentro do quadro.
