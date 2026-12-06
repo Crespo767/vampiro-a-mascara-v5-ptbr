@@ -88,10 +88,10 @@
                 {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-damage-track.hbs" resource=health track="health" path="system.health" label=(localize "WOD5E.Health") editable=canEditHeader}}
             </div>
             <div class="cs-stat cs-stat-humanity">
-                {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-humanity.hbs" humanity=humanity editable=canEditHeader tooltip="Quanto da moral mortal você ainda preserva contra a Besta; Humanidade baixa aumenta o risco de Máculas e frenesi."}}
+                {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-humanity.hbs" humanity=humanity editable=canEditHeader tooltip="<p>O quanto você ainda está perto da vida humana, das pessoas que o prendem a ela e das preocupações mortais. Vampiros costumam começar com 7.</p><p>Violar as Convicções da crônica rende Máculas (/); no fim da sessão, o teste de Remorso decide se você perde 1 ponto. Ao resistir a frenesi, some 1/3 da Humanidade (arredondado para baixo) à Força de Vontade. Quanto maior, mais humano você parece: comer, curar-se como mortal, Rubor da Vida.</p><p class='cs-tip-hint'>Clique no nome para rolar Remorso.</p>"}}
             </div>
             <div class="cs-stat cs-stat-potency">
-                <label class="resource-label field-header" data-tooltip="A força e a idade da sua vitae; Potência do Sangue maior fortalece as Disciplinas, mas agrava a Perdição e o custo em Fome." data-tooltip-direction="DOWN">{{localize "WOD5E.VTM.BloodPotency"}}</label>
+                <label class="resource-label field-header" data-tooltip-html="<p>A força do seu Sangue, que se adensa com a idade (em geral 1 ponto a cada 100 anos em atividade) dentro dos limites da sua Geração.</p><p>Potência maior aumenta o Surto de Sangue, a cura por Checagem de Sangue e os dados extras em Disciplinas, e deixa repetir certas Checagens. Em troca, eleva a Gravidade da Perdição e faz a alimentação saciar menos Fome: sangue animal e de bolsa deixam de bastar.</p>" data-tooltip-direction="DOWN">{{localize "WOD5E.VTM.BloodPotency"}}</label>
                 {{> vampireHeaderDots value=blood.potency max=10 path="system.blood.potency" track="potency"}}
             </div>
         </div>
@@ -100,11 +100,11 @@
                 {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-damage-track.hbs" resource=willpower track="willpower" path="system.willpower" label=(localize "WOD5E.Willpower") editable=canEditHeader canRoll=true}}
             </div>
             <div class="cs-stat cs-stat-hunger">
-                <label class="resource-label field-header" data-tooltip="O tamanho da sede de sangue da Besta; Fome maior põe mais dados de Fome nas rolagens e aumenta o risco de Falha Bestial." data-tooltip-direction="UP">{{localize "WOD5E.VTM.Hunger"}}</label>
+                <label class="resource-label field-header" data-tooltip-html="<p>A sede de sangue da Besta, de 0 a 5. Cada ponto troca um dado normal das suas paradas por um dado de Fome, que pode transformar o resultado em Crítico Bagunçado ou Falha Bestial.</p><p>Uma Checagem de Sangue que falha aumenta a Fome em 1. Com Fome 5 você não pode fazer Checagens de propósito; se for forçado, faz um teste de frenesi de fome com Dificuldade 4. Beber sangue reduz a Fome.</p>" data-tooltip-direction="UP">{{localize "WOD5E.VTM.Hunger"}}</label>
                 {{> vampireHeaderDots value=hunger.value max=hunger.max path="system.hunger.value" isHunger=true track="hunger"}}
             </div>
             <div class="cs-stat cs-stat-resonance">
-                <label class="resource-label field-header" data-tooltip="O sabor que a alimentação deixa em você; pode conceder um dado de bônus a uma Disciplina correspondente." data-tooltip-direction="UP">{{localize "WOD5E.VTM.BloodResonance"}}</label>
+                <label class="resource-label field-header" data-tooltip-html="<p>O temperamento do sangue da sua última alimentação: Colérica, Melancólica, Fleumática ou Sanguínea.</p><p>A Efêmera não tem efeito nas regras. A Intensa dá +1 dado nas paradas das Disciplinas ligadas a ela, até a próxima alimentação ou até a Fome chegar a 5. A Aguda dá o mesmo bônus e ainda pode trazer uma Discrasia.</p><p class='cs-tip-hint'>Clique no valor para editar a Ressonância.</p>" data-tooltip-direction="UP">{{localize "WOD5E.VTM.BloodResonance"}}</label>
                 <button type="button" class="cs-resonance-value{{#unless resonance}} cs-resonance-none{{/unless}}" data-action="editResonance"
                     aria-label="Editar Ressonância do Sangue" title="Editar Ressonância do Sangue"
                     {{#unless canEditHeader}}disabled{{/unless}}

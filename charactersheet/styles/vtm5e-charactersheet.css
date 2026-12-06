@@ -992,6 +992,20 @@
   text-decoration: line-through;
 }
 
+/* Quadros (tooltips) do cabeçalho da ficha: parágrafos curtos e a linha de
+   dica de clique mais discreta. O #tooltip do Foundry fica no <body>. */
+#tooltip p:has(~ .cs-tip-hint),
+#tooltip .cs-tip-hint {
+  margin: 0 0 6px;
+}
+
+#tooltip .cs-tip-hint {
+  margin: 6px 0 0;
+  font-size: 0.9em;
+  font-style: italic;
+  opacity: 0.75;
+}
+
 /* Quadro de informações da Condição: fica no <body>, fora da ficha, por
    isso usa só os tokens de :root. */
 .vtm5e-condition-info {

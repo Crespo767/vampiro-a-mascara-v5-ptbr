@@ -1,6 +1,10 @@
+{{!-- Textos conferidos no Manual Básico: Vitalidade e dano p. 126–127;
+      Força de Vontade p. 157–158. --}}
 <div class="cs-track-label">
     <button type="button" class="resource-label field-header cs-track-size" data-action="increaseHeaderTrack" data-track="{{track}}"
-        title="Clique esquerdo para adicionar 1 caixa. Clique direito para remover 1 caixa." {{#unless editable}}disabled{{/unless}}>{{label}}</button>
+        {{#ifeq track "health"}}data-tooltip-html="<p>Resistência do corpo a ferimentos: Vigor + 3. O dano Superficial (/) entra dividido pela metade, arredondado para cima; o Agravado (X), inteiro.</p><p>Com a trilha cheia, você fica Debilitado: −2 dados nas paradas Físicas, e cada novo dano transforma um Superficial em Agravado. Toda Agravada: o mortal morre ou entra em coma; o vampiro cai em torpor.</p><p class='cs-tip-hint'>Clique esquerdo: +1 caixa. Clique direito: −1 caixa.</p>"{{/ifeq}}
+        {{#ifeq track "willpower"}}data-tooltip-html="<p>Confiança, estabilidade mental e capacidade de vencer as adversidades: Autocontrole + Determinação.</p><p>Gaste 1 ponto (marca dano Superficial) para rolar de novo até três dados normais, nunca os de Fome, ou para resistir a impulsos. Conflitos sociais também causam dano aqui. Com a trilha cheia, você fica Debilitado: −2 dados nas paradas Sociais e Mentais.</p><p class='cs-tip-hint'>Clique esquerdo: +1 caixa. Clique direito: −1 caixa.</p>"{{/ifeq}}
+        data-tooltip-direction="DOWN" aria-label="{{label}}" {{#unless editable}}disabled{{/unless}}>{{label}}</button>
     {{#if canRoll}}
         <button type="button" class="system-rollable willpower-roll cs-willpower-roll" data-action="willpowerRoll"
             aria-label="{{localize 'WOD5E.Chat.RollWillpower'}}" title="{{localize 'WOD5E.Chat.RollWillpower'}}">

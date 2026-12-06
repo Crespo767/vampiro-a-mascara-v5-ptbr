@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.14.7 — Quadros do cabeçalho revisados pelo livro
+
+- **Quadros novos em Vitalidade e Força de Vontade**, no cabeçalho de todas as fichas do módulo, com a regra de cada trilha (Manual Básico, p. 126–127 e 157–158): de onde vem o valor, como o dano é marcado, o que acontece com a trilha cheia e, na Força de Vontade, para que serve gastar pontos. A dica de clique (+1/−1 caixa) foi para dentro do quadro.
+- **Quadros revisados com base no Manual Básico:**
+  - **Humanidade:** as Máculas vêm de violar as Convicções da crônica (o texto antigo dizia que Humanidade baixa aumentava esse risco); teste de Remorso no fim da sessão; 1/3 da Humanidade somado à Força de Vontade ao resistir a frenesi; o que a Humanidade alta permite. Corrigidos também os quadros do Carniçal e do Mortal.
+  - **Potência do Sangue:** o que melhora (Surto de Sangue, cura, dados em Disciplinas, repetir Checagens) e o preço (Gravidade da Perdição e alimentação que sacia menos Fome; sangue animal e de bolsa deixam de bastar).
+  - **Fome:** dados de Fome, Crítico Bagunçado e Falha Bestial, Checagem de Sangue que falha, e a regra da Fome 5 (frenesi de fome com Dificuldade 4 se for forçado a fazer uma Checagem).
+  - **Ressonância do Sangue:** os quatro temperamentos e o efeito das intensidades Efêmera, Intensa e Aguda (Discrasia).
+
 ## 1.14.6 — Descrições sem aviso de automação e ficha sem faixa de tipo
 
 - **Removida a frase "Gerenciado automaticamente por vtm5e-automation."** do início das descrições que a automação cria (Mente Inescrutável, Resiliência e outros poderes automatizados, munição retirada e frenesi). As condições que já estão nas fichas são limpas sozinhas quando o Mestre carrega o mundo, inclusive as de tokens não vinculados nas cenas.
