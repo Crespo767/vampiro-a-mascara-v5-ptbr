@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.14.3 — Nome completo no cabeçalho da ficha
+
+- **O nome do personagem não é mais cortado com reticências no cabeçalho da ficha.** O campo ocupa toda a largura livre ao lado do retrato (antes parava em 230 px), diminui a fonte quando o nome é longo e, se ainda não couber, quebra em duas linhas. "Afonso de Alvarenga — Príncipe (Ventrue)" agora aparece inteiro. O ajuste acompanha o redimensionamento da janela, e Enter continua confirmando o nome.
+- A linha abaixo do nome (Clã • Predador, Mestre do Carniçal etc.) acompanha a altura do nome.
+- O campo Mestre do Carniçal usa o espaço livre em vez de 160 px fixos, então nomes como "Leandro Torres (Nosferatu)" não são mais cortados.
+- Vale para todas as fichas do módulo: Vampiro, Mortal, Carniçal, Caçador e Lobisomem.
+
 ## 1.14.2 — Condições automáticas sem cópias duplicadas
 
 - **Corrigida a Resiliência (e outras condições automáticas) entrando duas vezes na ficha.** Quando uma mesma mudança disparava duas sincronizações ao mesmo tempo (por exemplo, a criação automática de personagem comprando Fortitude 3 com XP), as duas viam a ficha sem a condição e cada uma criava a sua. Uma Salubri com Vigor 3 e Fortitude 3 ficava com Vitalidade 11 em vez de 9. Agora as chamadas para a mesma condição do mesmo personagem esperam uma pela outra.

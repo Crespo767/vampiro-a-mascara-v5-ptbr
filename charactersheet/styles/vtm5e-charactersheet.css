@@ -574,6 +574,78 @@
   text-overflow: ellipsis;
 }
 
+/* [vtm5e-ptbr] Nome no cabeçalho das fichas do módulo: init.js troca o input
+   por um textarea que reduz a fonte e, se preciso, quebra em duas linhas
+   (fitHeaderName). Aqui o bloco do nome ocupa a largura livre da linha do
+   cabeçalho em vez de parar em 230 px. */
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header-identity {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header .header-profile {
+  min-width: 0;
+  width: 100%;
+}
+
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header .header-profile .name-field.cs-name-block {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column !important;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* .flexrow do Foundry dá flex: 1 (base 0) aos filhos; em coluna isso
+   espremia o textarea de duas linhas para a altura de uma. */
+.actor.sheet.vampire:not(.spc):not(.group) .cs-name-block > * {
+  flex: 0 0 auto;
+}
+
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header textarea.charname {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  resize: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  text-align: left;
+  line-height: 1.1;
+  box-shadow: none;
+  outline: none;
+  -webkit-text-stroke: 0;
+}
+
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header textarea.charname.cs-name-wrapped {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.actor.sheet.vampire:not(.spc):not(.group) .cs-header textarea.charname:focus {
+  box-shadow: 0 1px 0 var(--vtm5e-cs-red-mid);
+}
+
+/* Subtítulo movido para dentro do bloco do nome: sem o recuo/puxada usados
+   quando ele ficava abaixo da linha do retrato. */
+.actor.sheet.vampire:not(.spc):not(.group) .cs-name-block > .cs-header-subtitle,
+.actor.sheet.vampire:not(.spc):not(.group) .cs-name-block > .cs-domitor-field {
+  margin: 0;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* Domitor/Mentor ocupa o espaço livre em vez dos 160 px fixos. */
+.actor.sheet.vampire:not(.spc):not(.group) .cs-name-block .cs-domitor-input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 80px;
+}
+
 .actor.sheet.vampire:not(.spc):not(.group) .resource-value-empty {
   display: none !important;
 }
