@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.9 — Atributos e Habilidades alinhados
+
+- **Atributos e Habilidades alinhados:** os quadros de Físicos, Sociais e Mentais agora têm a mesma largura e ficam exatamente sob os seus títulos. As colunas de Atributos e de Habilidades também ficam alinhadas entre si (antes cada coluna tinha a largura do nome mais longo, e títulos e quadros ficavam deslocados).
+- Vale para todas as fichas do módulo.
+
 ## 1.14.8 — Editar Habilidade com o clique direito
 
 - **Habilidades sem o botão de lápis:** a edição (especializações e descrição) agora abre com o **clique direito no nome da Habilidade**. Cada Habilidade passa a ocupar uma linha só, como os Atributos, e a aba fica mais compacta.

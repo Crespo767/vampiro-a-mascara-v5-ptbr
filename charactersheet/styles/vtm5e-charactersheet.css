@@ -1667,3 +1667,37 @@
   background-color: var(--vtm5e-cs-bg-panel);
   border: 1px solid var(--vtm5e-cs-border);
 }
+
+/* [vtm5e-ptbr] Atributos e Habilidades: as colunas (Físicos, Sociais,
+   Mentais) eram flex com largura pelo conteúdo, então cada quadro tinha uma
+   largura e não ficava sob o seu título (grade fixa de 3 colunas). Agora
+   títulos e quadros usam a mesma grade de 3 colunas iguais, e o título
+   começa na mesma posição do texto das linhas. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container :is(.stats-footer, .stats-content) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  column-gap: 16px !important;
+  row-gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-footer {
+  margin: 2px 0 4px !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-footer .field-header {
+  padding: 0 8px !important;
+  margin: 0 !important;
+  text-align: left !important;
+  min-width: 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-content > .stats-list {
+  flex: none !important;
+  width: auto !important;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-content > .stats-list > :is(.attribute, .skill) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
