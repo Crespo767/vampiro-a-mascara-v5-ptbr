@@ -1,55 +1,57 @@
-{{!-- VtM5e Character Sheet Reskin - Merits & Flaws: 4 columns (Merits/Flaws/
-      Backgrounds/Boons), each item an expandable row using the same
-      cs-expand-row pattern as the Disciplines tab. --}}
+{{!-- VtM5e Character Sheet Reskin - Merits & Flaws: tabela de 4 colunas
+      (Qualidades/Defeitos/Antecedentes/Favores) com cabeçalho e linhas
+      separadas; cada item continua sendo uma linha expansível
+      (cs-expand-row, como nas Disciplinas) que mostra a descrição. --}}
 <section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-    <div class="cs-mf-actions">
-        <button type="button" data-action="openMeritsFlawsCompendium"><i class="fas fa-book-open" aria-hidden="true"></i> Abrir compêndio</button>
-    </div>
-    {{#unless hasMeritsFlaws}}
-        <p class="cs-mf-empty">Nenhum item nesta aba.</p>
-    {{/unless}}
-    <div class="cs-mf-grid">
+    <div class="cs-mf-table">
         {{#each mfColumns as |col|}}
-            <div class="cs-mf-column">
+            <div class="cs-mf-column" data-mf-column="{{col.key}}">
                 <div class="cs-mf-column-header">
-                    <span>{{col.label}}</span>
+                    <span class="cs-mf-column-title">{{col.label}}</span>
+                    {{#if col.items.length}}<span class="cs-mf-count">{{col.items.length}}</span>{{/if}}
+                    <span class="cs-expand-spacer"></span>
                     {{#if col.canCreate}}
                         <button type="button" class="cs-mf-add" data-action="createItem" data-type="{{col.itemType}}"
                             {{#if col.subtype}}data-subtype="{{col.subtype}}"{{/if}}
-                            title="Adicionar em {{col.label}}" aria-label="Adicionar em {{col.label}}">
+                            data-tooltip="Adicionar em {{col.label}}" aria-label="Adicionar em {{col.label}}">
                             <i class="fas fa-plus" aria-hidden="true"></i>
                         </button>
                     {{/if}}
                 </div>
-                {{#each col.items as |item|}}
-                    <div class="cs-expand-row" data-drag="true" data-item-id="{{item.id}}" data-document-uuid="{{item.uuid}}" data-type="Item">
-                        <div class="cs-expand-summary" data-action="toggleExpandRow">
-                            <span class="cs-power-name">{{item.name}}</span>
-                            <span class="cs-expand-spacer"></span>
-                            {{#ifnoteq col.key "boon"}}
-                                <div class="resource-value cs-mf-dots" data-value="{{item.system.points}}" data-name="items.{{item._id}}">
-                                    <span class="resource-value-empty" data-action="dotCounterEmpty"></span>
-                                    {{#numLoop 5}}
-                                        <span class="resource-value-step" data-action="dotCounterChange" data-index="{{this}}"></span>
-                                    {{/numLoop}}
-                                </div>
-                            {{/ifnoteq}}
-                            <a class="cs-row-icon" data-action="itemChat" data-item-id="{{item._id}}" title="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
-                                <i class="fas fa-comment-alt"></i>
-                            </a>
-                            <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{item.id}}" title="{{localize 'WOD5E.Edit'}}">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a class="cs-row-icon" data-action="itemDelete" data-item-id="{{item._id}}" title="{{localize 'WOD5E.Delete'}}">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                            <span class="cs-expand-caret"><i class="fas fa-chevron-down"></i></span>
+                <div class="cs-mf-rows">
+                    {{#each col.items as |item|}}
+                        <div class="cs-expand-row cs-mf-row" data-drag="true" data-item-id="{{item.id}}" data-document-uuid="{{item.uuid}}" data-type="Item">
+                            <div class="cs-expand-summary" data-action="toggleExpandRow">
+                                <span class="cs-power-name">{{item.name}}</span>
+                                {{#ifnoteq col.key "boon"}}
+                                    <div class="resource-value cs-mf-dots" data-value="{{item.system.points}}" data-name="items.{{item._id}}">
+                                        <span class="resource-value-empty" data-action="dotCounterEmpty"></span>
+                                        {{#numLoop 5}}
+                                            <span class="resource-value-step" data-action="dotCounterChange" data-index="{{this}}"></span>
+                                        {{/numLoop}}
+                                    </div>
+                                {{/ifnoteq}}
+                                <span class="cs-mf-row-actions">
+                                    <a class="cs-row-icon" data-action="itemChat" data-item-id="{{item._id}}" data-tooltip="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
+                                        <i class="fas fa-comment-alt"></i>
+                                    </a>
+                                    <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{item.id}}" data-tooltip="{{localize 'WOD5E.Edit'}}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a class="cs-row-icon" data-action="itemDelete" data-item-id="{{item._id}}" data-tooltip="{{localize 'WOD5E.Delete'}}">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                    <span class="cs-expand-caret"><i class="fas fa-chevron-down"></i></span>
+                                </span>
+                            </div>
+                            <div class="cs-expand-detail">
+                                {{{item.system.enrichedDescription}}}
+                            </div>
                         </div>
-                        <div class="cs-expand-detail">
-                            {{{item.system.enrichedDescription}}}
-                        </div>
-                    </div>
-                {{/each}}
+                    {{else}}
+                        <p class="cs-mf-empty">Nenhum item.</p>
+                    {{/each}}
+                </div>
             </div>
         {{/each}}
     </div>

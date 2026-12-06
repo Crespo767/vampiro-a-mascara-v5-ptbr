@@ -1760,37 +1760,121 @@
   margin-top: 0 !important;
 }
 
-/* Vantagens e Defeitos: em 4 colunas, nome, bolinhas e 4 ícones numa linha
-   só cortavam o nome ("Segredo S...") e quebravam as bolinhas em duas
-   linhas. Agora o nome ocupa a primeira linha inteira (quebrando se
-   precisar) e bolinhas + ícones vão na segunda. */
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-expand-summary {
-  flex-wrap: wrap;
-  row-gap: 6px;
-  column-gap: 10px;
+/* Vantagens e Defeitos (1.14.11): tabela de 4 colunas com moldura,
+   divisórias verticais entre as colunas, cabeçalho com linha vermelha e
+   uma linha por item separada por divisória. O nome ocupa o espaço livre
+   (quebrando se precisar); bolinhas e ícones ficam alinhados à direita. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 16px 16px;
+  border: 1px solid var(--vtm5e-cs-border);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.02);
+  align-items: stretch;
 }
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-power-name {
-  flex: 1 0 100%;
-  order: 0;
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-column + .cs-mf-column {
+  border-left: 1px solid var(--vtm5e-cs-border);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-column-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 10px 6px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid var(--vtm5e-cs-red-mid);
+  color: var(--vtm5e-cs-red-bright);
+  font-size: 13px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-count {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--vtm5e-cs-text-dim);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0;
+  text-align: center;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table button.cs-mf-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--vtm5e-cs-border);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--vtm5e-cs-text-dim);
+  font-size: 11px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table button.cs-mf-add:hover {
+  color: var(--vtm5e-cs-red-bright);
+  border-color: var(--vtm5e-cs-red-mid);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-row {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--vtm5e-cs-border);
+  border-radius: 0;
+  background: transparent;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-expand-summary {
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px 6px 12px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-power-name {
+  flex: 1 1 auto;
   white-space: normal;
   overflow: visible;
   overflow-wrap: anywhere;
-  line-height: 1.3;
+  line-height: 1.25;
 }
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-mf-dots {
-  order: 1;
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-dots {
   display: flex !important;
   flex: 0 0 auto !important;
   flex-wrap: nowrap !important;
-  gap: 3px;
+  gap: 2px;
   width: auto !important;
   margin: 0 !important;
 }
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column .cs-expand-spacer {
-  order: 2;
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-row-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--vtm5e-cs-border);
 }
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-column :is(.cs-row-icon, .cs-expand-caret) {
-  order: 3;
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-expand-detail {
+  padding: 8px 12px 12px;
+  font-size: 12px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-mf-table .cs-mf-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--vtm5e-cs-text-dim);
+  font-size: 12px;
+  font-style: italic;
+  border-bottom: 1px solid var(--vtm5e-cs-border);
 }
 
 /* Notas: os dois quadros tinham altura fixa (150 px) e rolavam por dentro,

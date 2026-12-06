@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.14.11 — Vantagens e Defeitos em tabela
+
+- **Vantagens e Defeitos em tabela:** Qualidades, Defeitos, Antecedentes e Favores ficam numa tabela com moldura e divisórias entre as colunas. Cada coluna tem cabeçalho com o número de itens e o botão "+", e cada item ocupa uma linha separada (nome à esquerda; bolinhas e ícones à direita). Coluna vazia mostra "Nenhum item.".
+- Clicar no nome continua abrindo a descrição do item.
+- Saiu o botão "Abrir compêndio" desta aba; o compêndio continua acessível pela barra lateral do Foundry.
+- Vale para todas as fichas do módulo.
+
 ## 1.14.10 — Revisão de espaçamentos da ficha
 
 - **Atributos e Habilidades:** o mesmo espaço antes de cada bloco (Atributos, Habilidades, Condições, Rolagens Personalizadas) e entre cada título e o seu conteúdo. Os botões de busca e "+" de Condições e de Rolagens Personalizadas viraram botões maiores, separados entre si e da lista.
