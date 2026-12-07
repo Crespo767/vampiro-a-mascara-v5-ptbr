@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.13 — Cabeçalho da ficha mais compacto
+
+- **Trilhas do cabeçalho juntas:** Vitalidade, Humanidade, Potência do Sangue, Força de Vontade, Fome e Ressonância deixam de ocupar um terço da largura cada; as colunas ficam do tamanho das trilhas e alinhadas entre as duas linhas. Cada trilha fica numa linha só, então até Vitalidade 13 (Vigor 5 + 3 + Fortitude 5 com Resiliência) cabe sem quebrar.
+- **Retrato menor (52 px em vez de 76 px)** e **botões Checagem de Sangue e Testar Frenesi menores (60 px em vez de 80 px)**; a caixa da Perdição e Compulsão e as margens do cabeçalho ficaram mais justas. O cabeçalho do Vampiro caiu de 135 px para 110 px de altura.
+- Vale para todas as fichas do módulo (Vampiro, Carniçal, Mortal, Caçador e Lobisomem). Com tudo no máximo, a ficha precisa de cerca de 950 px de largura para as trilhas não serem cortadas; ela abre com 1400 px.
+
 ## 1.14.12 — Disciplinas em tabela
 
 - **Disciplinas em tabela:** cada Disciplina vira uma coluna com moldura, lado a lado, no mesmo estilo de Vantagens e Defeitos. O cabeçalho tem o nome, as bolinhas e os botões (criar poder, rolar, chat) sempre visíveis; cada poder ocupa uma linha com o nível, o nome, o custo logo abaixo e os ícones à direita. Clicar no poder continua abrindo a descrição.

@@ -91,8 +91,8 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  padding: 6px 16px 4px;
+  gap: 2px;
+  padding: 4px 12px 4px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-header-row {
@@ -223,7 +223,7 @@
   max-width: 260px;
   border: 1px solid var(--vtm5e-cs-border);
   border-radius: 4px;
-  padding: 9px 14px;
+  padding: 5px 10px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-line {
@@ -232,7 +232,7 @@
   align-items: baseline;
   gap: 6px;
   font-size: 12px;
-  margin-bottom: 5px;
+  margin-bottom: 3px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-line:last-child {
@@ -313,30 +313,36 @@
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-roll-badge-line1 {
-  font-size: 10px;
+  font-size: 9px;
   opacity: 0.85;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-roll-badge-line2 {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-header-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  /* Columns hug their trackers instead of each taking a third of the width;
+     rows dissolve into this one grid so the columns line up across rows. */
+  grid-template-columns: repeat(3, max-content);
+  column-gap: 28px;
+  row-gap: 3px;
+  align-items: center;
   width: 100%;
 }
 
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-stat-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px;
+  display: contents;
 }
 
-/* Hunter's tracker row uses two even columns across the header. */
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-stat-row.cs-stat-row-2col {
-  grid-template-columns: 1fr 1fr;
+/* Keep each tracker on one line (Health can reach 13 boxes). */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-stat :is(label, .field-header) {
+  white-space: nowrap;
+}
+
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-stat :is(.resource-counter, .cs-header-dots) {
+  flex-wrap: nowrap;
 }
 
 /* ---------- Type banner (bottom bar reading VAMPIRE/GHOUL/MORTAL/etc) ----------
@@ -533,24 +539,24 @@
 .actor.sheet.vampire:not(.spc):not(.group) .header-profile {
   flex-direction: row !important;
   align-items: center !important;
-  gap: 16px;
+  gap: 12px;
   position: static !important;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .header-profile-img {
-  width: 76px !important;
-  height: 76px !important;
+  width: 52px !important;
+  height: 52px !important;
   margin-bottom: 0 !important;
   flex-shrink: 0;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .header-profile-img .profile-img {
-  width: 76px !important;
-  height: 76px !important;
-  max-width: 76px !important;
-  max-height: 76px !important;
-  min-width: 76px !important;
-  min-height: 76px !important;
+  width: 52px !important;
+  height: 52px !important;
+  max-width: 52px !important;
+  max-height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
   border-radius: 50%;
   border: 2px solid var(--vtm5e-cs-red-mid);
   box-shadow: 0 0 10px rgba(224, 39, 44, 0.35);
@@ -1104,12 +1110,12 @@
 .actor.sheet.vampire:not(.spc):not(.group) button.rouse-button,
 .actor.sheet.vampire:not(.spc):not(.group) button.frenzy-roll,
 .actor.sheet.vampire:not(.spc):not(.group) button.end-frenzy {
-  width: 80px !important;
-  height: 80px !important;
-  min-width: 80px !important;
-  min-height: 80px !important;
-  max-width: 80px !important;
-  max-height: 80px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  max-width: 60px !important;
+  max-height: 60px !important;
   margin-top: 0 !important;
   background: url("images/bloodcircle.png") center / contain no-repeat;
   border: none;
