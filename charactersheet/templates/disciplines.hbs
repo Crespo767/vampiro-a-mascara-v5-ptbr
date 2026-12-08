@@ -60,7 +60,17 @@
                             <div class="cs-expand-summary" data-action="toggleExpandRow">
                                 <span class="cs-power-level">{{power.system.level}}</span>
                                 <span class="cs-disc-power-cell">
-                                    {{#if power.system.dicepool}}
+                                    {{#if power.ritualRoll}}
+                                        {{!-- Ritual sem parada própria: Inteligência + Feitiçaria de Sangue,
+                                              Dificuldade = nível + 1 (Manual Básico, p. 275). --}}
+                                        <a class="cs-row-icon rollable-item" data-action="roll" data-select-dialog="true"
+                                            data-attribute="intelligence" data-discipline="sorcery"
+                                            data-value-paths="attributes.intelligence.value disciplines.sorcery.value"
+                                            data-difficulty="{{power.ritualRoll.difficulty}}" data-label="{{power.name}}"
+                                            data-tooltip="Rolar o Ritual: Inteligência + Feitiçaria de Sangue (Dificuldade {{power.ritualRoll.difficulty}})">
+                                            <i class="fa-solid fa-dice-d10"></i>
+                                        </a>
+                                    {{else if power.system.dicepool}}
                                         {{#if (isNotEmpty power.system.dicepool)}}
                                             <a class="cs-row-icon rollable-item" data-action="rollItem" data-item-uuid="{{power.uuid}}" data-tooltip="{{localize 'WOD5E.RollList.Label'}}">
                                                 <i class="fa-solid fa-dice-d10"></i>
@@ -87,12 +97,12 @@
                             </div>
                             <div class="cs-expand-detail">
                                 {{{power.system.enrichedDescription}}}
-                                {{#ifgr power.system.cost 0}}
+                                {{#ifgr power.rouseCost 0}}
                                     <div class="cs-power-rouse">
                                         {{localize 'WOD5E.ItemsList.Cost'}}: {{power.costText}}
                                         <a class="cs-row-icon rollable-item" data-action="roll" data-disable-basic-dice="true" data-use-absolute-value="true"
                                             data-selectors="rouse{{#ifeq discKey 'oblivion'}} oblivion-rouse{{/ifeq}}"
-                                            data-absolute-value="{{power.system.cost}}" data-label="{{localize 'WOD5E.VTM.RousingBlood'}} - {{power.name}}"
+                                            data-absolute-value="{{power.rouseCost}}" data-label="{{localize 'WOD5E.VTM.RousingBlood'}} - {{power.name}}"
                                             data-increase-hunger="true" title="{{localize 'WOD5E.VTM.RollRouse'}}" data-item-id="{{power.id}}">
                                             <i class="fa-solid fa-dice-d10"></i>
                                         </a>

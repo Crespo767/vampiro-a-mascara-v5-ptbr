@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.14.14 — Rolagem de Rituais e revisão de rolagens
+
+- **Rituais com rolagem:** os Rituais de Feitiçaria de Sangue sem parada própria ganham o dado de rolagem: Inteligência + Feitiçaria de Sangue com Dificuldade = nível do Ritual + 1 (Manual Básico, p. 275). Quando o item não informa custo, a ficha mostra "Uma Checagem de Sangue" e o botão de Checagem, como manda a regra geral dos Rituais.
+- **Rituais no grupo certo:** "Despertar com o Frescor do Anoitecer" (nível 1) e "Círculo de Proteção contra Carniçais" (nível 2) estavam cadastrados como poderes comuns de Feitiçaria de Sangue. Ao abrir o mundo, o Mestre corrige automaticamente esses itens nas fichas e no compêndio do módulo.
+- **Vantagens e Defeitos:** saíram os números ao lado dos títulos das colunas, e os itens voltam a ocupar uma linha só quando há espaço.
+- **Disciplinas:** colunas um pouco mais largas, para o cabeçalho de "Feitiçaria de Sangue" não cortar os botões; bolinhas centralizadas na linha.
+- Revisão: as paradas de dados dos poderes de Disciplina conferem com o Manual Básico, e Méritos, Defeitos, Antecedentes e Favores não têm rolagem própria.
+
 ## 1.14.13 — Cabeçalho da ficha mais compacto
 
 - **Trilhas do cabeçalho juntas:** Vitalidade, Humanidade, Potência do Sangue, Força de Vontade, Fome e Ressonância deixam de ocupar um terço da largura cada; as colunas ficam do tamanho das trilhas e alinhadas entre as duas linhas. Cada trilha fica numa linha só, então até Vitalidade 13 (Vigor 5 + 3 + Fortitude 5 com Resiliência) cabe sem quebrar.

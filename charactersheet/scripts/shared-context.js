@@ -180,8 +180,20 @@ export function prepareDisciplinesFlatContext (context) {
     discipline.tooltip = DISCIPLINE_TOOLTIPS[discKey] || ''
 
     for (const power of discipline.powers ?? []) {
-      const cost = power.system?.cost ?? 0
+      const rawCost = power.system?.cost
+      // Rituais: "a menos que o texto diga outra coisa, realizar um ritual
+      // exige uma Checagem de Sangue" e um teste de Inteligência +
+      // Feitiçaria de Sangue com Dificuldade = nível do Ritual + 1 (Manual
+      // Básico, p. 275). Os Rituais do compêndio vêm sem custo nem parada,
+      // então a ficha aplica a regra geral quando o item não diz nada.
+      const isRitual = discKey === 'rituals'
+      const cost = (rawCost === null || rawCost === undefined || rawCost === '') && isRitual ? 1 : (Number(rawCost) || 0)
+      power.rouseCost = cost
       power.costText = ROUSE_COST_WORDS[cost] ?? `${cost} Checagens de Sangue`
+      const hasDicepool = Object.keys(power.system?.dicepool ?? {}).length > 0
+      power.ritualRoll = isRitual && !hasDicepool
+        ? { difficulty: (Number(power.system?.level) || 1) + 1 }
+        : null
     }
   }
 

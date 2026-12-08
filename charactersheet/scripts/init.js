@@ -9,6 +9,7 @@ import { bindTraitDecrement, bindSkillEditContextMenu } from './shared-context.j
 import { registerLocalizedSheetRefresh, SHEET_ITEM_LIST_TEMPLATES } from './sheet-refresh.js'
 import { registerExperienceLedger } from './experience-ledger.js'
 import { bindConditionInfo } from './condition-info.js'
+import { registerRitualFixes } from './ritual-fixes.js'
 
 const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
 
@@ -17,6 +18,7 @@ Hooks.once('init', () => {
   registerResonanceExpiry()
   registerExperienceLedger()
   registerLocalizedSheetRefresh()
+  registerRitualFixes()
 
   foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, 'wod5e', CharacterSheetVampireActorSheet, {
     types: ['vampire'],
