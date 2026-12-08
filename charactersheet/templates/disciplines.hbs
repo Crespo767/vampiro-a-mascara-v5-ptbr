@@ -30,15 +30,6 @@
                                     <i class="fas fa-plus"></i>
                                 </a>
                             {{/if}}
-                            {{#if (and (ne discKey "rituals") (ne discKey "ceremonies"))}}
-                                <a class="rollable discipline-dice" data-action="roll" title="{{localize 'WOD5E.RollList.Label'}}" data-value-paths="disciplines.{{discKey}}.value"
-                                    data-discipline="{{discKey}}" data-select-dialog="true">
-                                    <i class="fa-solid fa-dice-d10"></i>
-                                </a>
-                            {{/if}}
-                            <a class="item-control discipline-chat" data-action="disciplineChat" title="{{localize 'WOD5E.ItemsList.ShowToChat'}}" data-discipline="{{discKey}}">
-                                <i class="fas fa-comment-alt"></i>
-                            </a>
                             {{#if (eq discipline.powers.length 0)}}
                                 <a class="item-control discipline-delete" data-action="removeDiscipline" title="{{localize 'WOD5E.Delete'}}" data-discipline="{{discKey}}">
                                     <i class="fas fa-trash"></i>
@@ -50,6 +41,7 @@
                     {{#if discipline.powers.length}}
                         <div class="cs-disc-colhead" aria-hidden="true">
                             <span class="cs-power-level">Nív.</span>
+                            <span class="cs-disc-roll-slot"></span>
                             <span class="cs-disc-colhead-name">Poder e custo</span>
                         </div>
                     {{else}}
@@ -59,7 +51,9 @@
                         <div class="cs-expand-row cs-disc-row" data-drag="true" data-item-id="{{power.id}}" data-document-uuid="{{power.uuid}}" data-type="Item">
                             <div class="cs-expand-summary" data-action="toggleExpandRow">
                                 <span class="cs-power-level">{{power.system.level}}</span>
-                                <span class="cs-disc-power-cell">
+                                {{!-- Coluna fixa de rolagem: o ícone aparece só nos poderes com
+                                      parada de dados, mas o espaço fica reservado para alinhar os nomes. --}}
+                                <span class="cs-disc-roll-slot">
                                     {{#if power.ritualRoll}}
                                         {{!-- Ritual sem parada própria: Inteligência + Feitiçaria de Sangue,
                                               Dificuldade = nível + 1 (Manual Básico, p. 275). --}}
@@ -77,6 +71,8 @@
                                             </a>
                                         {{/if}}
                                     {{/if}}
+                                </span>
+                                <span class="cs-disc-power-cell">
                                     <span class="cs-disc-power-text">
                                         <span class="cs-power-name">{{power.name}}</span>
                                         <span class="cs-power-cost">{{power.costText}}</span>

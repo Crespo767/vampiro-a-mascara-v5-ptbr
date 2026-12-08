@@ -1994,9 +1994,9 @@
 }
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table :is(.cs-disc-colhead, .cs-disc-row > .cs-expand-summary) {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-columns: 26px 16px minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 10px;
+  column-gap: 8px;
 }
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-colhead {
   padding: 4px 10px 4px 12px;
@@ -2132,4 +2132,15 @@
   max-height: none !important;
   min-height: 0;
   overflow-y: auto;
+}
+
+/* Disciplinas (1.14.15): coluna fixa de rolagem à esquerda do nome do poder */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-roll-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-roll-slot .cs-row-icon {
+  margin: 0;
 }

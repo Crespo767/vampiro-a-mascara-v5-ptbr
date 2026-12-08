@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.14.15 — Rolagens dos poderes e regras das Proteções
+
+- **Cabeçalho das Disciplinas:** saíram os botões de rolagem da Disciplina e "Mostrar no chat"; fica só o "+" para criar poder (e a lixeira quando a Disciplina não tem poderes).
+- **Rolagem na linha do poder:** o dado fica numa coluna fixa à esquerda do nome. Aparece só nos poderes que têm rolagem, e o espaço reservado mantém os nomes alinhados.
+- **Paradas que faltavam:** 17 poderes pedem rolagem de quem os usa, mas vinham sem parada e por isso sem o dado: Conector, Lista de Amigos, Rumor, Mandagloire, Hieros Gamos Profano, Personalidade Tóxica, Amaranto Florido, Comando do Mensageiro, Feras Tenazes, Dementação, Diretriz Submersa, Desaparecer, Disfarce do Impostor, Servo das Sombras e os Rituais Verdade do Sangue, O Chamado de Dagon e Andarilho do Fogo. As paradas seguem o texto de cada poder. Ao abrir o mundo, o Mestre preenche essas paradas no compêndio e nas fichas (só onde a parada está vazia).
+- **Proteções e Círculos de Proteção:** os oito Rituais só remetiam às "regras padrão" do Manual Básico (p. 275). Agora o texto de cada um traz essas regras (rolagem, dano, como tocar de novo, Círculos com três Checagens, duração e disputa contra a Força de Vontade). Corrigido também o fim cortado dos ingredientes do Círculo de Proteção contra Cainitas. As cópias já nas fichas recebem o texto novo ao abrir o mundo.
+- Revisão completa: as 82 paradas já cadastradas no compêndio conferem com o texto dos poderes.
+
 ## 1.14.14 — Rolagem de Rituais e revisão de rolagens
 
 - **Rituais com rolagem:** os Rituais de Feitiçaria de Sangue sem parada própria ganham o dado de rolagem: Inteligência + Feitiçaria de Sangue com Dificuldade = nível do Ritual + 1 (Manual Básico, p. 275). Quando o item não informa custo, a ficha mostra "Uma Checagem de Sangue" e o botão de Checagem, como manda a regra geral dos Rituais.
