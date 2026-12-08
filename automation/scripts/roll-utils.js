@@ -217,14 +217,14 @@ export function cleanupSourceMessages(message, moduleId) {
   const cleanupIds = message.getFlag(moduleId, 'sourceMessageIds')
   if (!cleanupIds?.length) return
 
-  const gmActive = game.users.some((u) => u.active && u.isGM)
+  const activeGM = game.users.activeGM
 
   setTimeout(() => {
     for (const id of cleanupIds) {
       const sourceMessage = game.messages.get(id)
       if (!sourceMessage) continue
 
-      const shouldDelete = game.user.isGM ? true : (!gmActive && sourceMessage.isOwner)
+      const shouldDelete = activeGM ? activeGM.isSelf : sourceMessage.isOwner
       if (shouldDelete) sourceMessage.delete().catch(() => {})
     }
   }, 250)
@@ -298,7 +298,7 @@ export function registerPendingDamageButtons(moduleId, applyFns) {
     if (!pending) return
     if (html.querySelector('.vtm5e-automation-damage-buttons')) return
 
-    const actor = game.actors.get(pending.actorId)
+    const actor = resolveActorRef(pending.actorId)
     if (!actor) return
 
     const isEligible = pending.controllingUserId
@@ -314,4 +314,31 @@ export function registerPendingDamageButtons(moduleId, applyFns) {
 
     html.appendChild(buildDamageButtonRow(pending.amount, token, applyFn, pending.applyOptions ?? {}))
   })
+}
+
+/**
+ * Referência serializável a um ator que funciona também para tokens NÃO
+ * vinculados (antagonistas arrastados do compêndio): o id de um ator
+ * sintético é o mesmo do ator-base da barra lateral, então gravar só o id
+ * fazia dano e condições caírem no ator-base (ou no primeiro token com
+ * aquele ator) em vez do token realmente atingido. O UUID de um ator
+ * sintético inclui cena e token (Scene.x.Token.y.Actor.z).
+ */
+export function actorRef(actor) {
+  return actor?.uuid ?? null
+}
+
+/**
+ * Resolve uma referência gravada por actorRef. Aceita também ids puros,
+ * gravados em mensagens de versões anteriores do módulo.
+ */
+export function resolveActorRef(ref) {
+  if (!ref) return null
+  if (!String(ref).includes('.')) return game.actors.get(ref) ?? null
+  try {
+    const doc = (foundry.utils.fromUuidSync ?? globalThis.fromUuidSync)(ref)
+    return doc instanceof Actor ? doc : (doc?.actor ?? null)
+  } catch {
+    return null
+  }
 }

@@ -1,5 +1,6 @@
 import { getRoutingTargets } from './socket-routing.js'
 import { isConditionNamed } from './condition-application.js'
+import { actorRef, resolveActorRef } from './roll-utils.js'
 
 const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
 const RELAY_FLAG = 'privilegedActorWrite'
@@ -66,7 +67,7 @@ export async function performPrivilegedWrite(actor, type, payload) {
   await ChatMessage.create({
     content: '',
     whisper: routingTargets.map((u) => u.id),
-    flags: { [MODULE_ID]: { [RELAY_FLAG]: { actorId: actor.id, type, payload } } }
+    flags: { [MODULE_ID]: { [RELAY_FLAG]: { actorId: actorRef(actor), type, payload } } }
   })
 }
 
@@ -95,7 +96,7 @@ export async function performPrivilegedDamage(token, amount, damageType, options
     flags: {
       [MODULE_ID]: {
         [RELAY_FLAG]: {
-          actorId: actor.id,
+          actorId: actorRef(actor),
           type: 'applyDamage',
           payload: { tokenId: token.id, sceneId: token.scene?.id, amount, damageType, options }
         }
@@ -109,7 +110,7 @@ export function registerPrivilegedWriteRelay() {
     const relay = message.getFlag(MODULE_ID, RELAY_FLAG)
     if (!relay || !message.whisper?.includes(game.user.id)) return
 
-    const actor = game.actors.get(relay.actorId)
+    const actor = resolveActorRef(relay.actorId)
     if (!actor?.isOwner) return
 
     if (relay.type === 'applyDamage') {

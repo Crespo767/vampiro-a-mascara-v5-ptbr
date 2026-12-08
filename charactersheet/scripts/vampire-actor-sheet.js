@@ -305,7 +305,7 @@ export class CharacterSheetVampireActorSheet extends withHeaderDamageTracks(with
     this.#choosingHeaderItem = true
     try {
       const pack = game.packs.get(`${MODULE_ID}.${choice.pack}`)
-      const items = (await pack?.getDocuments() ?? []).filter(item => item.type === type)
+      const items = (await pack?.getDocuments({ type }) ?? []).filter(item => item.type === type)
       if (!items.length) {
         ui.notifications.warn(`${choice.title}: nenhum item disponível no compêndio.`)
         return

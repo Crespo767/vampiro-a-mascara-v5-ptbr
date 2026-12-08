@@ -1,4 +1,4 @@
-import { findWeaponForRoll, splitAdvancedDice, renderRollCardHTML, isBestialFailure, adjustBestialFailureLabel, isMessyCritical, adjustMessyCriticalLabel } from './roll-utils.js'
+import { findWeaponForRoll, splitAdvancedDice, renderRollCardHTML, isBestialFailure, adjustBestialFailureLabel, isMessyCritical, adjustMessyCriticalLabel, actorRef, resolveActorRef } from './roll-utils.js'
 import { getStepSetting } from './settings.js'
 import { getRoutingTargets } from './socket-routing.js'
 import { computeDamageBreakdown } from './damage-application.js'
@@ -43,7 +43,7 @@ export function registerOpposingRollTrigger() {
   Hooks.on('createChatMessage', async (message) => {
     const defensePrompt = message.getFlag(MODULE_ID, 'weaponDefensePromptActorId')
     if (defensePrompt && message.whisper?.includes(game.user.id)) {
-      const actor = game.actors.get(defensePrompt)
+      const actor = resolveActorRef(defensePrompt)
       const weaponName = message.getFlag(MODULE_ID, 'weaponDefensePromptWeaponName')
       const weaponType = message.getFlag(MODULE_ID, 'weaponDefensePromptWeaponType')
       const autoResolve = message.getFlag(MODULE_ID, 'weaponDefenseAutoResolve')
@@ -99,7 +99,7 @@ export function registerOpposingRollTrigger() {
 async function promptWeaponDefense(originalMessage, attackerRoll, weapon, targetActor, mode) {
   const isFlashbang = !!weapon.getFlag(MODULE_ID, 'weaponTags')?.flashbang
   pendingWeaponOpposedRolls.set(targetActor.id, {
-    attackerActorId: originalMessage.speakerActor.id,
+    attackerActorId: actorRef(originalMessage.speakerActor),
     attackerName: originalMessage.speakerActor?.name ?? 'Atacante',
     attackerUserId: originalMessage.author?.id,
     attackerTotal: attackerRoll.total,
@@ -152,7 +152,7 @@ async function promptWeaponDefense(originalMessage, attackerRoll, weapon, target
       whisper: routingTargets.map((u) => u.id),
       flags: {
         [MODULE_ID]: {
-          weaponDefensePromptActorId: targetActor.id,
+          weaponDefensePromptActorId: actorRef(targetActor),
           weaponDefensePromptWeaponName: weapon.name,
           weaponDefensePromptWeaponType: weapon.system.weaponType,
           weaponDefenseAutoResolve: mode === 'auto'
@@ -404,7 +404,7 @@ async function resolveWeaponOpposedRoll(pending, defenderActor, defenderRoll, de
   const defenderTotal = isStationary ? 1 : defenderRoll.total
   const attackerTotal = pending.isCalledShot ? Math.max(pending.attackerTotal - 2, 0) : pending.attackerTotal
   const margin = attackerTotal - defenderTotal
-  const attackerActor = game.actors.get(pending.attackerActorId)
+  const attackerActor = resolveActorRef(pending.attackerActorId)
   const defenseLabel = isStationary ? STATIONARY_LABEL : isDodge ? 'Esquiva (Destreza + Atletismo)' : 'Parada Personalizada'
   const canCounterAttack = !isDodge && !isStationary && !pending.isFlashbang
   const isBilateralTie = margin === 0 && canCounterAttack
@@ -683,7 +683,7 @@ async function renderHit(hit, shotNote, isBilateralTie) {
     `
     : `<p class="vtm5e-automation-recap-result">A trilha de Vitalidade de ${loserName} já está toda Agravada.</p>`
   const pendingDamage = !willAutoApply && token && damageAmount > 0
-    ? { actorId: token.actor?.id, amount: damageAmount, controllingUserId, track: 'health', applyOptions: armorOptions }
+    ? { actorId: actorRef(token.actor), amount: damageAmount, controllingUserId, track: 'health', applyOptions: armorOptions }
     : null
 
   return { damageHTML, taserNoteHTML, pendingDamage }

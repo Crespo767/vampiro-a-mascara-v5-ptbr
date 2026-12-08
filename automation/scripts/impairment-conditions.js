@@ -100,7 +100,7 @@ export function registerImpairmentConditions() {
   // sitting at a full Health track wouldn't get Impaired until their next
   // Health change.
   Hooks.once('ready', async () => {
-    if (!game.user.isGM) return
+    if (!game.users.activeGM?.isSelf) return
     for (const actor of game.actors) {
       await reconcileImpairments(actor)
     }
@@ -132,14 +132,14 @@ async function reconcileImpairments(actor) {
   // same condition item. A GM can always edit any actor, so GM alone
   // reconciles when one's active; fall back to the actor's own owner only
   // when no GM is connected.
-  const gmActive = game.users.some((u) => u.active && u.isGM)
-  if (!game.user.isGM && (gmActive || !actor.isOwner)) return
+  const activeGM = game.users.activeGM
+  if (activeGM ? !activeGM.isSelf : !actor.isOwner) return
 
-  const previous = reconcileQueues.get(actor.id) ?? Promise.resolve()
+  const previous = reconcileQueues.get(actor.uuid) ?? Promise.resolve()
   const next = previous
     .then(() => runReconcile(actor))
     .catch((err) => console.error(`${MODULE_ID} | Impairment reconciliation failed`, err))
-  reconcileQueues.set(actor.id, next)
+  reconcileQueues.set(actor.uuid, next)
   await next
 }
 

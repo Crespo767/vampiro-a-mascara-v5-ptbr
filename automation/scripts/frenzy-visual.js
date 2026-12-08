@@ -35,7 +35,7 @@ export function registerFrenzyVisual() {
   // campaign - without this, the icon wouldn't appear until the next
   // Frenzy roll/end, not the current state.
   Hooks.once('ready', async () => {
-    if (!game.user.isGM) return
+    if (!game.users.activeGM?.isSelf) return
     for (const actor of game.actors) {
       if (actor.system?.gamesystem === 'vampire' && actor.system?.frenzyActive) await syncFrenzyVisual(actor)
     }

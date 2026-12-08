@@ -1,7 +1,7 @@
 import { getRoutingTargets } from './socket-routing.js'
 import { applyDamageToTarget } from './damage-application.js'
 import { applyStatusCondition } from './condition-application.js'
-import { isCriticalWin } from './roll-utils.js'
+import { isCriticalWin, actorRef, resolveActorRef } from './roll-utils.js'
 import { getStepSetting } from './settings.js'
 
 const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
@@ -211,7 +211,7 @@ export function registerWardTracking() {
       pendingWardResolutions.set(actor.id, {
         powerName: wardData.powerName,
         difficulty,
-        trespasserActorId: trespasserActor.id
+        trespasserActorId: actorRef(trespasserActor)
       })
 
       const autoResolve = followUpMode === 'auto'
@@ -223,7 +223,7 @@ export function registerWardTracking() {
         whisper: routingTargets.map((u) => u.id),
         flags: {
           [MODULE_ID]: {
-            pendingWardRoll: { casterActorId: actor.id, powerName: wardData.powerName, difficulty, autoResolve }
+            pendingWardRoll: { casterActorId: actorRef(actor), powerName: wardData.powerName, difficulty, autoResolve }
           }
         }
       })
@@ -253,7 +253,7 @@ export function registerWardTracking() {
     if (!pending?.autoResolve) return
     if (!message.whisper?.includes(game.user.id)) return
 
-    const actor = game.actors.get(pending.casterActorId)
+    const actor = resolveActorRef(pending.casterActorId)
     if (!actor) return
 
     const powerItem = actor.items.find((i) => i.type === 'power' && i.name === pending.powerName)
@@ -278,7 +278,7 @@ export function registerWardTracking() {
     if (!pending || pending.autoResolve) return
     if (html.querySelector('.vtm5e-automation-ward-roll-button')) return
 
-    const actor = game.actors.get(pending.casterActorId)
+    const actor = resolveActorRef(pending.casterActorId)
     if (!actor) return
 
     const button = document.createElement('button')
@@ -302,7 +302,7 @@ export function registerWardTracking() {
 
 async function resolveWardTrigger(pending, roll) {
   const won = roll.total >= pending.difficulty
-  const trespasserActor = game.actors.get(pending.trespasserActorId)
+  const trespasserActor = resolveActorRef(pending.trespasserActorId)
 
   if (!won) {
     await ChatMessage.create({
@@ -355,7 +355,7 @@ async function resolveWardTrigger(pending, roll) {
     flags: trespasserActor && !bottomSection
       ? {
           [MODULE_ID]: {
-            pendingDamage: { actorId: trespasserActor.id, amount: damageAmount, track: 'health' }
+            pendingDamage: { actorId: actorRef(trespasserActor), amount: damageAmount, track: 'health' }
           }
         }
       : {}

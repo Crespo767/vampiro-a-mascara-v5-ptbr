@@ -101,9 +101,11 @@ export function isConditionNamed(item, key) {
 // power-effects.js's own reactive hooks (Resilience/Fortitude sync) to
 // share, since they have the identical race shape.
 export function hasReconcileAuthority(actor) {
-  if (game.user.isGM) return true
-  const gmActive = game.users.some((u) => u.active && u.isGM)
-  return !gmActive && actor.isOwner
+  // Com mais de um Mestre/Assistente online, só o Mestre ativo (eleito pelo
+  // Foundry) reconcilia; senão cada um criaria a mesma Condição.
+  const activeGM = game.users.activeGM
+  if (activeGM) return activeGM.isSelf
+  return actor.isOwner
 }
 
 // Registers this module's token-icon-bearing conditions as real Foundry
@@ -242,7 +244,7 @@ export function stripManagedNote (html) {
 
 export function registerManagedNoteCleanup () {
   Hooks.once('ready', async () => {
-    if (!game.user.isGM) return
+    if (!game.users.activeGM?.isSelf) return
     const actors = new Set(game.actors)
     for (const scene of game.scenes) {
       for (const token of scene.tokens) {

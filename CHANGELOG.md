@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.14.17 — Alvos certos nas automações e módulo mais leve
+
+- **Dano e condições no token certo:** as automações de ataque com arma, resistência a Disciplinas e Proteções identificavam o alvo só pelo ator. Num token não vinculado (o caso comum de antagonista arrastado do compêndio), as condições (Em Chamas, Estacado etc.) iam para o ator da barra lateral, e os botões de dano podiam pegar outro token do mesmo ator. Agora o alvo é o token atingido. Cartões antigos no chat continuam funcionando.
+- **Sem condições duplicadas com dois Mestres:** com Mestre e Assistente conectados, os dois criavam a mesma condição (Debilitada, Frenesi, poderes passivos). Agora só o Mestre ativo faz isso.
+- **Tradução:** a dica do botão de suspender condição aparecia em inglês; agora diz "Suspender/Reativar Condição".
+- **Módulo mais leve:** as fotos de equipamento foram reduzidas para 512 px e as 37 que nenhum item usava foram removidas. A pasta de imagens caiu de 26,6 MB para 200 KB.
+- **Menos carga no compêndio:** recarregar carregador e escolher clã ou tipo de predador leem só o tipo de item necessário, não o compêndio inteiro.
+
 ## 1.14.16 — Checagem de Sangue na linha do poder
 
 - **Checagem de Sangue ao lado do nome:** poderes sem parada de dados que custam sangue (como Favor do Domitor) ganham uma gota vermelha na coluna de rolagem, à esquerda do nome. O clique faz a Checagem de Sangue, igual ao botão dentro da descrição.

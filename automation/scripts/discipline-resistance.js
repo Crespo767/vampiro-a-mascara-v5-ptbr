@@ -1,4 +1,4 @@
-import { splitAdvancedDice, isCriticalWin } from './roll-utils.js'
+import { splitAdvancedDice, isCriticalWin, actorRef, resolveActorRef } from './roll-utils.js'
 import { getStepSetting } from './settings.js'
 import { getRoutingTargets } from './socket-routing.js'
 import { applyDamageToTarget, applyWillpowerDamageToTarget } from './damage-application.js'
@@ -92,7 +92,7 @@ export function registerDisciplineResistance() {
   Hooks.on('createChatMessage', async (message) => {
     const prompt = message.getFlag(MODULE_ID, 'resistancePromptActorId')
     if (prompt && message.whisper?.includes(game.user.id)) {
-      const actor = game.actors.get(prompt)
+      const actor = resolveActorRef(prompt)
       const auto = message.getFlag(MODULE_ID, 'resistanceAutoResolve')
       const rollData = message.getFlag(MODULE_ID, 'resistanceRollData')
       if (actor && rollData) {
@@ -166,7 +166,7 @@ export function registerDisciplineResistance() {
     if (!pending) return
     if (html.querySelector('.vtm5e-automation-action-button')) return
 
-    const actor = game.actors.get(pending.actorId)
+    const actor = resolveActorRef(pending.actorId)
     if (!actor) return
     if (!game.user.isGM && game.user.id !== pending.controllingUserId) return
 
@@ -266,7 +266,7 @@ async function promptResistance(originalMessage, casterRoll, power, targetActor,
   }
 
   pendingResistanceRolls.set(targetActor.id, {
-    casterActorId: casterActor.id,
+    casterActorId: actorRef(casterActor),
     casterName: casterActor?.name ?? 'Usuário',
     casterUserId: originalMessage.author?.id,
     casterTotal: casterRoll.total,
@@ -299,7 +299,7 @@ async function promptResistance(originalMessage, casterRoll, power, targetActor,
       whisper: routingTargets.map((u) => u.id),
       flags: {
         [MODULE_ID]: {
-          resistancePromptActorId: targetActor.id,
+          resistancePromptActorId: actorRef(targetActor),
           resistanceAutoResolve: mode === 'auto',
           resistanceRollData: rollData
         }
@@ -443,7 +443,7 @@ function buildValuePaths(config) {
 async function resolveResistance(pending, resistorActor, resistorRoll, resistorMessageId, resistorUserId) {
   const resistorTotal = resistorRoll.total
   const config = pending.resistanceConfig
-  const casterActor = game.actors.get(pending.casterActorId)
+  const casterActor = resolveActorRef(pending.casterActorId)
 
   let resultLine
   let resistorWon
@@ -587,7 +587,7 @@ async function postResistanceCard({ powerName, casterActor, casterName, casterUs
       const applyFn = config.damageTrack === 'willpower' ? applyWillpowerDamageToTarget : applyDamageToTarget
       await applyFn(resistorToken, damageAmount, severity)
     } else {
-      pendingDamage = { actorId: resistorActor.id, amount: damageAmount, controllingUserId: resistorUserId, track: config.damageTrack, severity }
+      pendingDamage = { actorId: actorRef(resistorActor), amount: damageAmount, controllingUserId: resistorUserId, track: config.damageTrack, severity }
     }
 
     bottomSection = `
@@ -603,7 +603,7 @@ async function postResistanceCard({ powerName, casterActor, casterName, casterUs
     // regardless of the Follow-Up Roll setting. Auto therefore behaves
     // exactly like Prompt here (show the button); only Off suppresses it.
     if (getStepSetting('followUpRoll', resistorActor) !== 'off') {
-      pendingAction = { actorId: resistorActor.id, controllingUserId: resistorUserId, label: actionLabel }
+      pendingAction = { actorId: actorRef(resistorActor), controllingUserId: resistorUserId, label: actionLabel }
     }
   } else if (consequence === 'frenzy' && resistorActor) {
     // Distinct from 'action' - this is for powers whose text says the
@@ -687,9 +687,9 @@ async function postResistanceCard({ powerName, casterActor, casterName, casterUs
         // see pendingResistanceRolls' comment up top - which is the same
         // client the roll dialog needs to open on.
         const rolled = await triggerChainedRoll(casterActor, chainSetup)
-        if (!rolled) pendingAction = { actorId: casterActor.id, controllingUserId: casterUserId, label, chainSetup }
+        if (!rolled) pendingAction = { actorId: actorRef(casterActor), controllingUserId: casterUserId, label, chainSetup }
       } else {
-        pendingAction = { actorId: casterActor.id, controllingUserId: casterUserId, label, chainSetup }
+        pendingAction = { actorId: actorRef(casterActor), controllingUserId: casterUserId, label, chainSetup }
       }
 
       bottomSection += `<p class="vtm5e-automation-recap-narrative"><b>Teste adicional disponível:</b> ${label}</p>`
@@ -703,7 +703,7 @@ async function postResistanceCard({ powerName, casterActor, casterName, casterUs
     // itemless test, so Auto falls back to showing the button same as
     // Prompt; only Off suppresses it.
     if (getStepSetting('followUpRoll', casterActor) !== 'off') {
-      pendingAction = { actorId: casterActor.id, controllingUserId: casterUserId, label: config.resistorWinActionLabel }
+      pendingAction = { actorId: actorRef(casterActor), controllingUserId: casterUserId, label: config.resistorWinActionLabel }
     }
   } else if (resistorWon && config.resistorWinConsequence === 'frenzy' && casterActor) {
     await casterActor.update({ 'system.frenzyActive': true })

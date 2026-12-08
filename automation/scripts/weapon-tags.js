@@ -895,7 +895,7 @@ async function consolidateFullMagazine(actor, magazineItem) {
   }
 
   const pack = game.packs.get(EQUIPMENT_PACK_ID)
-  const catalogDocs = pack ? await pack.getDocuments() : []
+  const catalogDocs = pack ? await pack.getDocuments({ type: 'gear' }) : []
   const catalogMatch = catalogDocs.find((d) => {
     if (d.type !== 'gear' || !d.getFlag(MODULE_ID, 'isMagazine')) return false
     if ((d.getFlag(MODULE_ID, 'caliber') ?? '') !== caliber) return false

@@ -12,6 +12,9 @@
    "OblivionStainsTitle": "Máculas de Oblívio",
    "OblivionStainsContent": "Os efeitos de Oblívio cobram seu preço. A Humanidade de {actor} sofreu {amount} Mácula(s).",
    "RollRouse": "Rolar Checagem de Sangue"
+  },
+  "ItemsList": {
+   "ToggleConditionSuppression": "Suspender/Reativar Condição"
   }
  },
  "TYPES": {

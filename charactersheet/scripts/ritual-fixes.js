@@ -145,7 +145,7 @@ async function fixPack () {
 
 export function registerRitualFixes () {
   Hooks.once('ready', async () => {
-    if (!game.user.isGM) return
+    if (!game.users.activeGM?.isSelf) return
     await loadWardTexts()
     await fixActors()
     await fixPack()
