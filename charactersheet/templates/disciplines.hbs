@@ -64,12 +64,30 @@
                                             data-tooltip="Rolar o Ritual: Inteligência + Feitiçaria de Sangue (Dificuldade {{power.ritualRoll.difficulty}})">
                                             <i class="fa-solid fa-dice-d10"></i>
                                         </a>
-                                    {{else if power.system.dicepool}}
-                                        {{#if (isNotEmpty power.system.dicepool)}}
-                                            <a class="cs-row-icon rollable-item" data-action="rollItem" data-item-uuid="{{power.uuid}}" data-tooltip="{{localize 'WOD5E.RollList.Label'}}">
-                                                <i class="fa-solid fa-dice-d10"></i>
-                                            </a>
-                                        {{/if}}
+                                    {{else if power.slotDice}}
+                                        <a class="cs-row-icon rollable-item" data-action="rollItem" data-item-uuid="{{power.uuid}}" data-tooltip="{{localize 'WOD5E.RollList.Label'}}">
+                                            <i class="fa-solid fa-dice-d10"></i>
+                                        </a>
+                                    {{else if power.slotAutoRouse}}
+                                        {{!-- Poder automatizado (power-effects.js): o clique faz a
+                                              Checagem de Sangue e aplica o efeito na cena. --}}
+                                        <a class="cs-row-icon rollable-item cs-roll-rouse" data-action="rollItem" data-item-uuid="{{power.uuid}}"
+                                            data-tooltip="Ativar {{power.name}}: {{power.costText}}">
+                                            <i class="fa-solid fa-droplet"></i>
+                                        </a>
+                                    {{else if power.slotToggle}}
+                                        <a class="cs-row-icon rollable-item cs-roll-toggle" data-action="rollItem" data-item-uuid="{{power.uuid}}"
+                                            data-tooltip="Ativar ou desativar {{power.name}}">
+                                            <i class="fa-solid fa-power-off"></i>
+                                        </a>
+                                    {{else if power.slotRouse}}
+                                        <a class="cs-row-icon rollable-item cs-roll-rouse" data-action="roll" data-disable-basic-dice="true" data-use-absolute-value="true"
+                                            data-selectors="rouse{{#ifeq discKey 'oblivion'}} oblivion-rouse{{/ifeq}}"
+                                            data-absolute-value="{{power.rouseCost}}" data-label="{{localize 'WOD5E.VTM.RousingBlood'}} - {{power.name}}"
+                                            data-increase-hunger="true" data-item-id="{{power.id}}"
+                                            data-tooltip="{{localize 'WOD5E.VTM.RollRouse'}}: {{power.costText}}">
+                                            <i class="fa-solid fa-droplet"></i>
+                                        </a>
                                     {{/if}}
                                 </span>
                                 <span class="cs-disc-power-cell">

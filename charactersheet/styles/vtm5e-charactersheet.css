@@ -2144,3 +2144,10 @@
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-roll-slot .cs-row-icon {
   margin: 0;
 }
+/* Disciplinas (1.14.16): Checagem de Sangue e ativação na coluna de rolagem */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-roll-slot .cs-roll-rouse {
+  color: var(--vtm5e-cs-red-bright);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-disc-table .cs-disc-roll-slot .cs-roll-rouse:hover {
+  color: var(--vtm5e-cs-text);
+}

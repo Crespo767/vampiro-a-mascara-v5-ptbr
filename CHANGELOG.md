@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.16 — Checagem de Sangue na linha do poder
+
+- **Checagem de Sangue ao lado do nome:** poderes sem parada de dados que custam sangue (como Favor do Domitor) ganham uma gota vermelha na coluna de rolagem, à esquerda do nome. O clique faz a Checagem de Sangue, igual ao botão dentro da descrição.
+- **Poderes automatizados acessíveis pela ficha:** Tenacidade e Poderio mostram a gota (faz a Checagem e aplica o efeito na cena), e Amedrontar e Olhos da Besta mostram um botão de ligar e desligar. Antes eles ficavam sem botão na tabela de Disciplinas.
+- Poderes passivos ou gratuitos sem teste (como Resiliência, Mente Inescrutável e Racionalizar) continuam sem botão.
+
 ## 1.14.15 — Rolagens dos poderes e regras das Proteções
 
 - **Cabeçalho das Disciplinas:** saíram os botões de rolagem da Disciplina e "Mostrar no chat"; fica só o "+" para criar poder (e a lixeira quando a Disciplina não tem poderes).

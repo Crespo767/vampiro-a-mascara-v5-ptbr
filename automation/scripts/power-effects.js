@@ -205,6 +205,21 @@ const INTERCEPTED_POWERS = {
 }
 
 /**
+ * What clicking this power does under this file's interception, for the
+ * sheet to pick the right button: 'rouse' (Rouse Check, then a condition),
+ * 'toggle' (free on/off), 'passive' (already applied, nothing to click) or
+ * null (not intercepted - normal wod5e roll).
+ */
+export function powerAutomationKind(item) {
+  if (item?.type !== 'power') return null
+  const key = enName(item).toLowerCase()
+  if (ROUSE_GATED_POWERS[key]) return 'rouse'
+  if (TOGGLE_POWERS[key]) return 'toggle'
+  if (INTERCEPTED_POWERS[key]) return 'passive'
+  return null
+}
+
+/**
  * Public entry point - see file header. Falls through to wod5e's real
  * _rollItem for every power this file doesn't specifically know about, so
  * normal Discipline rolls are completely unaffected.

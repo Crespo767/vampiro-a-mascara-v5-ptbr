@@ -1,3 +1,4 @@
+import { powerAutomationKind } from '../../automation/scripts/power-effects.js'
 // Prep helpers identical across every vampire-family sheet this module
 // reskins (Vampire, Ghoul - both extend wod5e's own vampire-side actor
 // classes and share the exact same Disciplines/Features/Equipment context
@@ -194,6 +195,15 @@ export function prepareDisciplinesFlatContext (context) {
       power.ritualRoll = isRitual && !hasDicepool
         ? { difficulty: (Number(power.system?.level) || 1) + 1 }
         : null
+      // Botão da coluna de rolagem, à esquerda do nome (um só por poder):
+      // parada de dados → dado; poder automatizado pelo módulo → ativar
+      // (Checagem de Sangue ou liga/desliga); sem parada mas com custo →
+      // Checagem de Sangue direto; passivo ou gratuito sem teste → nada.
+      const automation = powerAutomationKind(power)
+      power.slotDice = !power.ritualRoll && hasDicepool
+      power.slotAutoRouse = !power.ritualRoll && !hasDicepool && automation === 'rouse'
+      power.slotToggle = !power.ritualRoll && !hasDicepool && automation === 'toggle'
+      power.slotRouse = !power.ritualRoll && !hasDicepool && !automation && cost > 0
     }
   }
 
