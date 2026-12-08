@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.18 — Aba Equipamento reorganizada
+
+- **Sem o botão "Abrir compêndio":** a aba Equipamento não tem mais o botão no topo. Itens continuam sendo criados pelo "+" de cada tipo ou arrastados do compêndio.
+- **Quadros por tipo:** Armadura, Arma e Equipamento viraram quadros no mesmo estilo de Disciplinas, com cabeçalho escuro, contador de itens e "+" à direita. Os itens ficam em linhas separadas por divisória, e um tipo sem itens mostra "Nenhum item.".
+- **Barra lateral:** Dinheiro em Mãos e Notas de Equipamento usam o mesmo enquadramento, sem a moldura extra que havia nas notas.
+
 ## 1.14.17 — Alvos certos nas automações e módulo mais leve
 
 - **Dano e condições no token certo:** as automações de ataque com arma, resistência a Disciplinas e Proteções identificavam o alvo só pelo ator. Num token não vinculado (o caso comum de antagonista arrastado do compêndio), as condições (Em Chamas, Estacado etc.) iam para o ator da barra lateral, e os botões de dano podiam pegar outro token do mesmo ator. Agora o alvo é o token atingido. Cartões antigos no chat continuam funcionando.
