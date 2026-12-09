@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.20 — Quadros de Vantagens e Defeitos independentes
+
+- **Cada quadro com a própria altura:** Qualidades, Defeitos, Antecedentes e Favores viraram quadros separados, com borda própria. Um quadro vazio fica recolhido em "Nenhum item." em vez de esticar até a altura do maior.
+- **Nomes sem quebra no meio da palavra:** nomes longos (Fome de Conhecimento, Aliados (Confiabilidade)) quebram só entre palavras. Numa janela mais estreita que o padrão, os quadros passam para 3 colunas em vez de espremer os nomes.
+
 ## 1.14.19 — Ficha mais estreita
 
 - **Ficha mais junta:** as fichas de Vampiro, Carniçal e Mortal abrem com 1100 px de largura em vez de 1400. A caixa da Perdição e os botões de Checagem de Sangue e Frenesi continuam na borda direita, agora mais perto das trilhas do cabeçalho, e as colunas de Atributos e Habilidades ficam menos espalhadas. A janela continua podendo ser esticada.
