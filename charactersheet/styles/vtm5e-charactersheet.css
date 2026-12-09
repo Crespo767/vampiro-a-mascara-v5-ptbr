@@ -904,7 +904,7 @@
   max-height: 100%;
 }
 
-.actor.sheet.vampire:not(.spc):not(.group) button:is(.cs-compendium-search, .cs-custom-roll-button) {
+.actor.sheet.vampire:not(.spc):not(.group) button.cs-compendium-search {
   display: inline-flex;
   width: auto;
   height: auto;
@@ -916,16 +916,14 @@
   box-shadow: none;
 }
 
-.actor.sheet.vampire:not(.spc):not(.group) .cs-conditions-list .items-list,
-.actor.sheet.vampire:not(.spc):not(.group) .cs-customrolls-list .items-list {
+.actor.sheet.vampire:not(.spc):not(.group) .cs-conditions-list .items-list {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.actor.sheet.vampire:not(.spc):not(.group) .cs-conditions-list .item,
-.actor.sheet.vampire:not(.spc):not(.group) .cs-customrolls-list .item {
+.actor.sheet.vampire:not(.spc):not(.group) .cs-conditions-list .item {
   width: auto;
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--vtm5e-cs-border);

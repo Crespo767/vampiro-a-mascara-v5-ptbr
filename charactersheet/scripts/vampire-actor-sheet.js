@@ -12,7 +12,7 @@ import {
   onToggleExpandRow
 } from './shared-context.js'
 import { onCreateCondition, onSearchConditions, withConditionDrop } from './condition-picker.js'
-import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium, onSearchCustomRolls } from './compendium-picker.js'
+import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium } from './compendium-picker.js'
 import { onOpenDisciplineCompendium, onShowDiscipline } from './discipline-controls.js'
 import { withLocalizedSheetRefresh } from './sheet-refresh.js'
 import { onEditHumanity, withHeaderDamageTracks } from './header-tracks.js'
@@ -133,7 +133,6 @@ export class CharacterSheetVampireActorSheet extends withHeaderDamageTracks(with
       addExperience: onRecordExperience,
       removeExperience: onRemoveExperienceEntry,
       searchConditions: onSearchConditions,
-      searchCustomRolls: onSearchCustomRolls,
       openMeritsFlawsCompendium: onOpenMeritsFlawsCompendium,
       openEquipmentCompendium: onOpenEquipmentCompendium,
       showDiscipline: onShowDiscipline,

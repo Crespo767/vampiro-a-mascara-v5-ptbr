@@ -16,7 +16,7 @@ import {
   onToggleExpandRow
 } from './shared-context.js'
 import { onCreateCondition, onSearchConditions, withConditionDrop } from './condition-picker.js'
-import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium, onSearchCustomRolls } from './compendium-picker.js'
+import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium } from './compendium-picker.js'
 import { withLocalizedSheetRefresh } from './sheet-refresh.js'
 import { onEditHumanity, withHeaderDamageTracks } from './header-tracks.js'
 import { onRecordExperience, onRemoveExperienceEntry, prepareExperienceSheetContext } from './experience-controls.js'
@@ -33,7 +33,6 @@ export class CharacterSheetMortalActorSheet extends withHeaderDamageTracks(withL
       addExperience: onRecordExperience,
       removeExperience: onRemoveExperienceEntry,
       searchConditions: onSearchConditions,
-      searchCustomRolls: onSearchCustomRolls,
       openMeritsFlawsCompendium: onOpenMeritsFlawsCompendium,
       openEquipmentCompendium: onOpenEquipmentCompendium,
       createCondition: onCreateCondition,

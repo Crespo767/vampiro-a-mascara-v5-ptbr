@@ -41,25 +41,6 @@ export async function pickCompendiumItem (type, label) {
   return null
 }
 
-export async function onSearchCustomRolls (_event, target) {
-  if (!this.isEditable || target.disabled) return
-
-  target.disabled = true
-  try {
-    const item = await pickCompendiumItem('customRoll', 'Rolagem Personalizada')
-    if (!item || !this.isEditable) return
-
-    const data = item.toObject()
-    delete data._id
-    delete data.ownership
-    await this.actor.createEmbeddedDocuments('Item', [data])
-  } catch (error) {
-    console.error('vampiro-a-mascara-v5-ptbr | Falha ao importar Rolagem Personalizada', error)
-    ui.notifications.error('Não foi possível adicionar a Rolagem Personalizada do compêndio.')
-  } finally {
-    target.disabled = false
-  }
-}
 export async function openVisibleCompendium (key) {
   const pack = game.packs.get(key)
   if (!pack?.visible) return false

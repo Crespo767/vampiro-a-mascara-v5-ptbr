@@ -12,14 +12,12 @@ const REFRESH_OPTION = 'vtm5eSheetParts'
 const ACTOR_TYPES = new Set(['vampire', 'ghoul', 'mortal', 'hunter', 'werewolf'])
 const TEMPLATE_PATH = 'modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates'
 const ITEM_LISTS = {
-  conditions: { type: 'condition', selector: '[data-condition-rows]', template: `${TEMPLATE_PATH}/condition-rows.hbs` },
-  customRolls: { type: 'customRoll', selector: '[data-custom-roll-rows]', template: `${TEMPLATE_PATH}/custom-roll-rows.hbs` }
+  conditions: { type: 'condition', selector: '[data-condition-rows]', template: `${TEMPLATE_PATH}/condition-rows.hbs` }
 }
 export const SHEET_ITEM_LIST_TEMPLATES = Object.values(ITEM_LISTS).map(list => list.template)
 
 const ITEM_PARTS = {
   condition: ['conditions'],
-  customRoll: ['customRolls'],
   trait: ['stats'],
   feature: ['features'],
   boon: ['features'],

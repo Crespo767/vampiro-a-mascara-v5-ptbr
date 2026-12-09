@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.14.23 — Sem Rolagens Personalizadas
+
+- **Seção removida:** a aba Atributos e Habilidades não tem mais a seção "Rolagens Personalizadas" (com o "+" e a lupa) em nenhum tipo de ficha. Ela só guardava paradas de dados prontas, o que a rolagem normal da ficha já faz. Rolagens que já existam numa ficha continuam guardadas, apenas deixam de aparecer.
+
 ## 1.14.22 — Campo de dinheiro inteiro
 
 - **Dinheiro sem corte:** o campo Dinheiro em Mãos, na aba Equipamento, cortava valores a partir de 5 dígitos (50000 aparecia como "5000"). Agora o campo ocupa a largura do quadro e o valor fica alinhado à esquerda, junto do $.
