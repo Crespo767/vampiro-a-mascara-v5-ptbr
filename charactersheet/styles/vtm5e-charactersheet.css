@@ -2296,3 +2296,47 @@
   padding: 4px 12px 8px;
   background: transparent;
 }
+
+
+/* ---------- Header wallet: $ cash and XP remaining/total ---------- */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-header-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 16px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-header-bottom > .cs-header-stats {
+  flex: 0 0 auto;
+  width: auto;
+}
+/* Takes the space left of the trackers; without room for both chips side
+   by side, XP drops below $, and with no room at all the wallet moves to
+   its own line - never past the edge. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-header-wallet {
+  flex: 1 1 min-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-content: center;
+  gap: 3px 8px;
+  white-space: nowrap;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-wallet-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--vtm5e-cs-border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--vtm5e-cs-text);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) :where(.cs-tracks-header) .cs-wallet-chip b {
+  font-family: var(--vtm5e-cs-font-display);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--vtm5e-cs-red-bright);
+}

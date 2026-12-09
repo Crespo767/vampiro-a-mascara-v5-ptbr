@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.21 — Dinheiro e XP no cabeçalho
+
+- **Dinheiro e XP à vista:** o cabeçalho das fichas de Vampiro, Carniçal, Mortal, Caçador e Lobisomem mostra, à direita das trilhas, o Dinheiro em Mãos ($ 5.000) e o XP restante/total (XP 35/120). Passar o mouse mostra o que é cada valor. Os valores continuam sendo editados nas abas Equipamento e Experiência.
+- **Sem sobreposição:** sem espaço para os dois lado a lado (ficha com trilhas muito longas ou valores muito altos), o XP desce para baixo do dinheiro; numa janela mais estreita que o padrão, os dois passam para uma linha própria. Conferido com 28 combinações de valores em 11 fichas de teste, inclusive a ficha máxima.
+
 ## 1.14.20 — Quadros de Vantagens e Defeitos independentes
 
 - **Cada quadro com a própria altura:** Qualidades, Defeitos, Antecedentes e Favores viraram quadros separados, com borda própria. Um quadro vazio fica recolhido em "Nenhum item." em vez de esticar até a altura do maior.

@@ -1,0 +1,10 @@
+{{!-- Dinheiro em Mãos e XP (restante/total) no canto direito do cabeçalho;
+      só leitura - edição nas abas Equipamento e Experiência. --}}
+<div class="cs-header-wallet">
+    <span class="cs-wallet-chip" data-tooltip="Dinheiro em Mãos" data-tooltip-direction="DOWN">
+        <b>$</b><span>{{csWalletMoney (lookup (lookup document.flags "vampiro-a-mascara-v5-ptbr") "currency")}}</span>
+    </span>
+    <span class="cs-wallet-chip" data-tooltip="XP Restante / Total" data-tooltip-direction="DOWN">
+        <b>XP</b><span>{{document.system.derivedXP.remainingXP}}/{{document.system.derivedXP.totalXP}}</span>
+    </span>
+</div>

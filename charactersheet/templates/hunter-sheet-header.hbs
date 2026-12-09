@@ -36,6 +36,7 @@
         </div>
     </div>
 
+    <div class="cs-header-bottom">
     <div class="cs-header-stats">
         <div class="cs-stat-row cs-stat-row-2col">
             <div class="cs-stat cs-stat-health">
@@ -45,5 +46,7 @@
                 {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-damage-track.hbs" resource=willpower track="willpower" path="system.willpower" label=(localize "WOD5E.Willpower") editable=canEditHeader canRoll=true}}
             </div>
         </div>
+    </div>
+    {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/header-wallet.hbs"}}
     </div>
 </header>

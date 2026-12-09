@@ -56,10 +56,14 @@ Hooks.once('init', () => {
     label: 'Ficha de Personagem VtM5e (PT-BR)'
   })
 
+  // Header wallet: cash on hand in pt-BR digits (5.000; 12,5).
+  Handlebars.registerHelper('csWalletMoney', value => (Number(value) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))
+
   // Preload the partials included within a sheet part.
   foundry.applications.handlebars.loadTemplates([
     `modules/${MODULE_ID}/charactersheet/templates/header-damage-track.hbs`,
     `modules/${MODULE_ID}/charactersheet/templates/header-humanity.hbs`,
+    `modules/${MODULE_ID}/charactersheet/templates/header-wallet.hbs`,
     `modules/${MODULE_ID}/charactersheet/templates/renown.hbs`,
     ...SHEET_ITEM_LIST_TEMPLATES
   ])
