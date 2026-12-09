@@ -2278,6 +2278,14 @@
   border-radius: 0;
   background: transparent;
 }
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-eq-panel .cs-currency-input {
+  /* wod5e caps number inputs at 35px, which cut off "50000". */
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  text-align: left;
+}
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-eq-panel .description-content {
   margin: 0;
   padding: 0;

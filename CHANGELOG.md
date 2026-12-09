@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.14.22 — Campo de dinheiro inteiro
+
+- **Dinheiro sem corte:** o campo Dinheiro em Mãos, na aba Equipamento, cortava valores a partir de 5 dígitos (50000 aparecia como "5000"). Agora o campo ocupa a largura do quadro e o valor fica alinhado à esquerda, junto do $.
+
 ## 1.14.21 — Dinheiro e XP no cabeçalho
 
 - **Dinheiro e XP à vista:** o cabeçalho das fichas de Vampiro, Carniçal, Mortal, Caçador e Lobisomem mostra, à direita das trilhas, o Dinheiro em Mãos ($ 5.000) e o XP restante/total (XP 35/120). Passar o mouse mostra o que é cada valor. Os valores continuam sendo editados nas abas Equipamento e Experiência.
