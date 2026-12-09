@@ -30,7 +30,7 @@ export class CharacterSheetGhoulActorSheet extends withHeaderDamageTracks(withLo
     // hook the type-banner's distinct color to (see .actor.sheet.vampire.ghoul
     // .sheet-banner in vtm5e-charactersheet.css).
     classes: ['wod5e', 'actor', 'sheet', 'vampire', 'ghoul'],
-    position: { width: 1400, height: 900 },
+    position: { width: 1100, height: 900 },
     actions: {
       editHumanity: onEditHumanity,
       addExperience: onRecordExperience,

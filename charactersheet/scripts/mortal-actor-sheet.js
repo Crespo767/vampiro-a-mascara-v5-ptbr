@@ -26,7 +26,7 @@ const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
 export class CharacterSheetMortalActorSheet extends withHeaderDamageTracks(withLocalizedSheetRefresh(withConditionDrop(MortalActorSheet))) {
   static DEFAULT_OPTIONS = {
     classes: ['wod5e', 'actor', 'sheet', 'mortal', 'vampire'],
-    position: { width: 1400, height: 900 },
+    position: { width: 1100, height: 900 },
     actions: {
       editHumanity: onEditHumanity,
       remorseRoll: _onRemorseRoll,

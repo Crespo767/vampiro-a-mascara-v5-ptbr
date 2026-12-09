@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.14.19 — Ficha mais estreita
+
+- **Ficha mais junta:** as fichas de Vampiro, Carniçal e Mortal abrem com 1100 px de largura em vez de 1400. A caixa da Perdição e os botões de Checagem de Sangue e Frenesi continuam na borda direita, agora mais perto das trilhas do cabeçalho, e as colunas de Atributos e Habilidades ficam menos espalhadas. A janela continua podendo ser esticada.
+
 ## 1.14.18 — Aba Equipamento reorganizada
 
 - **Sem o botão "Abrir compêndio":** a aba Equipamento não tem mais o botão no topo. Itens continuam sendo criados pelo "+" de cada tipo ou arrastados do compêndio.

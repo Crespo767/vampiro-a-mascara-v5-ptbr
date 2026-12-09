@@ -128,7 +128,7 @@ export class CharacterSheetVampireActorSheet extends withHeaderDamageTracks(with
   // Foundry deep-merges static DEFAULT_OPTIONS up the prototype chain, so
   // only the changed keys need to be declared here.
   static DEFAULT_OPTIONS = {
-    position: { width: 1400, height: 900 },
+    position: { width: 1100, height: 900 },
     actions: {
       addExperience: onRecordExperience,
       removeExperience: onRemoveExperienceEntry,
