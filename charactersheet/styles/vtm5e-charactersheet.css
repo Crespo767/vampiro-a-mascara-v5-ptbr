@@ -886,10 +886,10 @@
 /* Reference doesn't box the whole Attributes/Skills group - just the
    individual rows (handled separately below) - so the group wrapper itself
    stays transparent instead of getting the shared panel background/border. */
-.actor.sheet.vampire:not(.spc):not(.group) .stats-container,
-.actor.sheet.vampire:not(.spc):not(.group) .stats-container .stats-footer {
+.actor.sheet.vampire:not(.spc):not(.group) .stats-container {
   background-color: transparent !important;
-  border-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 /* ---------- Attributes & Skills (module-owned template) - Conditions and
@@ -898,8 +898,8 @@
 .actor.sheet.vampire:not(.spc):not(.group) .cs-stats-scroll {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 8px 16px 16px;
+  gap: 20px;
+  padding: 14px 16px 16px;
   overflow-y: auto;
   max-height: 100%;
 }
@@ -1668,27 +1668,23 @@
   border: 1px solid var(--vtm5e-cs-border);
 }
 
-/* [vtm5e-ptbr] Atributos e Habilidades: as colunas (Físicos, Sociais,
-   Mentais) eram flex com largura pelo conteúdo, então cada quadro tinha uma
-   largura e não ficava sob o seu título (grade fixa de 3 colunas). Agora
-   títulos e quadros usam a mesma grade de 3 colunas iguais, e o título
-   começa na mesma posição do texto das linhas. */
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container :is(.stats-footer, .stats-content) {
+/* [vtm5e-ptbr] Atributos e Habilidades: grade fixa de 3 colunas iguais
+   (Físicos, Sociais e Mentais sem cabeçalhos de coluna), alinhada às linhas
+   divisórias dos títulos e com espaçamento uniforme entre os blocos. */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .skills-attributes {
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-content {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   column-gap: 16px !important;
   row-gap: 0 !important;
+  width: 100%;
   padding: 0 !important;
   margin: 0 !important;
-}
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-footer {
-  margin: 2px 0 4px !important;
-}
-.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-footer .field-header {
-  padding: 0 8px !important;
-  margin: 0 !important;
-  text-align: left !important;
-  min-width: 0;
 }
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container .stats-content > .stats-list {
   flex: none !important;
@@ -1702,17 +1698,16 @@
   margin-right: 0 !important;
 }
 
-/* [vtm5e-ptbr] Revisão de espaçamentos (1.14.10).
+/* [vtm5e-ptbr] Revisão de espaçamentos (1.14.10 / 1.14.24).
    Aba Atributos e Habilidades: o mesmo respiro entre todos os blocos
-   (Atributos, Habilidades, Condições, Rolagens Personalizadas) e entre o
-   título de cada bloco e o seu conteúdo. Antes o título "Habilidades"
-   ficava a 6 px dos quadros de Atributos, e os demais a 14-19 px. */
+   (Atributos, Habilidades, Condições) e entre o título de cada bloco e
+   o seu conteúdo, alinhando também o peso de especificidade com .vampire. */
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll {
   gap: 20px;
-  padding-top: 12px;
+  padding: 14px 16px 16px;
 }
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .resource-header {
-  margin: 0 0 8px !important;
+  margin: 0 0 10px !important;
 }
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .skills-attributes > .resource-header ~ .resource-header {
   margin-top: 20px !important;
@@ -1720,6 +1715,7 @@
 .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-scroll .stats-container {
   margin: 0 !important;
   padding: 0 !important;
+  border: 0 !important;
 }
 
 /* Botões de busca e "+" de Condições e Rolagens Personalizadas: eram ícones

@@ -13,11 +13,6 @@
                 </label>
             </div>
             <div class="stats-container attributes">
-                <div class="grid grid-3col stats-footer">
-                    <div class="field-header">{{localize "WOD5E.SPC.Physical"}}</div>
-                    <div class="field-header">{{localize "WOD5E.SPC.Social"}}</div>
-                    <div class="field-header">{{localize "WOD5E.SPC.Mental"}}</div>
-                </div>
                 <div class="stats-content">
                     {{#each sortedAttributes as |type key|}}
                         <div class="attributes stats-list">
@@ -48,13 +43,10 @@
                 </div>
             </div>
 
-            <label class="resource-header">{{localize "WOD5E.SkillsList.Skills"}}</label>
+            <div class="resource-header">
+                <label class="header-label">{{localize "WOD5E.SkillsList.Skills"}}</label>
+            </div>
             <div class="stats-container skills">
-                <div class="grid grid-3col stats-footer">
-                    <div class="field-header">{{localize "WOD5E.SPC.Physical"}}</div>
-                    <div class="field-header">{{localize "WOD5E.SPC.Social"}}</div>
-                    <div class="field-header">{{localize "WOD5E.SPC.Mental"}}</div>
-                </div>
                 <div class="stats-content">
                     {{#each sortedSkills as |type key|}}
                         <div class="skills stats-list">

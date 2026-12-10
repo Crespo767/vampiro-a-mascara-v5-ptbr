@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.24 — Atributos e Habilidades sem cabeçalhos de coluna
+
+- **Remoção dos títulos de coluna:** removidos os rótulos "Físicos", "Sociais" e "Mentais" acima das colunas de Atributos e de Habilidades em todos os tipos de ficha.
+- **Formatação e enquadramento:** o título **Habilidades** passa a usar o mesmo estilo com adornos (`✦ ... ✦`) de Atributos e Condições, a borda oculta de `.stats-container` foi zerada para alinhar as 3 colunas às linhas divisórias e o espaçamento vertical entre os blocos e títulos ficou uniforme (`20 px` entre seções, `10 px` abaixo dos títulos).
+
 ## 1.14.23 — Sem Rolagens Personalizadas
 
 - **Seção removida:** a aba Atributos e Habilidades não tem mais a seção "Rolagens Personalizadas" (com o "+" e a lupa) em nenhum tipo de ficha. Ela só guardava paradas de dados prontas, o que a rolagem normal da ficha já faz. Rolagens que já existam numa ficha continuam guardadas, apenas deixam de aparecer.
