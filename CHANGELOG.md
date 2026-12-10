@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.26 — Rodapé de Condições, Armas e Armaduras e compêndio de Condições
+
+- **Rodapé da aba Atributos e Habilidades em 3 colunas:** os quadros **Condições**, **Armas** (equipadas) e **Armaduras** (equipadas, com o selo **Total** no cabeçalho) passam a aparecer lado a lado abaixo das Habilidades em todas as fichas do módulo.
+- **Ações rápidas na aba principal:** armas equipadas mostram miniatura com indicador de rolagem de ataque, pílula clicável do slot (`Mão esq.`, `Mão dir.`, `Ambas`) e bônus de dano; armaduras mostram miniatura, slot (`Corporal`, `Interna`) e proteção efetiva; ambos contam com botões de chat e edição e atualizam automaticamente ao equipar, desequipar, quebrar ou reparar.
+- **Compêndio Condições:** novo compêndio com 47 itens em português distribuídos em 6 pastas (*Debilitação*, *Ferimentos Incapacitantes*, *Frenesi*, *Compulsões*, *Perigos ao Sangue* e *Poderes e Equipamentos*), com textos conferidos pelo Manual Básico, Companion e Guia do Jogador, bônus mecânicos do sistema e integração direta na lupa de Condições e na criação automática de Debilitações.
+
 ## 1.14.25 — Quadro de Perdição e Compulsão compacto
 
 - **Compactação do quadro no cabeçalho:** `.cs-bane-compulsion` deixa de usar largura fixa de `260 px` e passa a ajustar ao conteúdo (`width: fit-content; max-width: 270 px`) com preenchimento interno reduzido (`3 px 8 px`), rótulos em `10 px`, valores e seletor em `11 px` e alinhamento vertical centralizado em `.cs-header-topright`.

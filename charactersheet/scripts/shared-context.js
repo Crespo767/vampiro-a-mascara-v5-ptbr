@@ -1,4 +1,7 @@
 import { powerAutomationKind } from '../../automation/scripts/power-effects.js'
+import { equippedSlotFor, slotLabel, openEquipMenu } from '../../automation/scripts/equip.js'
+import { getWeaponDamageValue } from '../../automation/scripts/weapon-tags.js'
+import { effectiveArmorValue, isBroken, isWorn } from '../../automation/scripts/repair.js'
 // Prep helpers identical across every vampire-family sheet this module
 // reskins (Vampire, Ghoul - both extend wod5e's own vampire-side actor
 // classes and share the exact same Disciplines/Features/Equipment context
@@ -140,12 +143,89 @@ const DISCIPLINE_TOOLTIPS = {
   ceremonies: 'Cerimônias de Oblívio: operações rituais envolvendo a morte e os mortos inquietos.'
 }
 
+const WEAPON_SLOT_BADGES = {
+  handLeft: 'Mão esq.',
+  handRight: 'Mão dir.',
+  handBoth: 'Ambas'
+}
+
+const ARMOR_SLOT_BADGES = {
+  bodyArmor: 'Corporal',
+  underarmor: 'Interna'
+}
+
+function buildEquippedWeapons (actor) {
+  if (!actor?.items) return []
+  return actor.items
+    .filter(item => item.type === 'weapon' && equippedSlotFor(item))
+    .sort((a, b) => a.sort - b.sort)
+    .map(item => {
+      const slot = equippedSlotFor(item)
+      const damage = getWeaponDamageValue(item)
+      const broken = isBroken(item)
+      const ammo = item.system?.uses?.enabled ? ` • Munição: ${item.system.uses.current}/${item.system.uses.max}` : ''
+      const stateHint = broken ? ' • Quebrada (−2 dados)' : (isWorn(item) ? ' • Desgastada (−1 dado)' : '')
+      return {
+        id: item.id,
+        uuid: item.uuid,
+        name: item.name,
+        img: item.img,
+        slot,
+        slotBadge: WEAPON_SLOT_BADGES[slot] ?? slotLabel('weapon', slot),
+        slotLabel: slotLabel('weapon', slot),
+        damageText: damage >= 0 ? `+${damage}` : String(damage),
+        broken,
+        statTooltip: `Bônus de dano da arma${ammo}${stateHint}`
+      }
+    })
+}
+
+function buildEquippedArmors (actor) {
+  if (!actor?.items) return []
+  const items = actor.items
+    .filter(item => item.type === 'armor' && equippedSlotFor(item))
+    .sort((a, b) => a.sort - b.sort)
+    .map(item => {
+      const slot = equippedSlotFor(item)
+      const broken = isBroken(item)
+      const armorValue = broken ? 0 : effectiveArmorValue(item)
+      const statTooltip = broken
+        ? 'Armadura quebrada: 0 de proteção até ser reparada'
+        : (isWorn(item) ? 'Proteção da armadura (desgastada: −1)' : 'Valor de proteção da armadura')
+      return {
+        id: item.id,
+        uuid: item.uuid,
+        name: item.name,
+        img: item.img,
+        slot,
+        slotBadge: ARMOR_SLOT_BADGES[slot] ?? slotLabel('armor', slot),
+        slotLabel: slotLabel('armor', slot),
+        armorValue,
+        broken,
+        statTooltip
+      }
+    })
+  const bySlot = new Map()
+  for (const item of items) bySlot.set(item.slot, Math.max(bySlot.get(item.slot) ?? 0, item.armorValue))
+  const totalArmor = [...bySlot.values()].reduce((sum, value) => sum + value, 0)
+  return { items, totalArmor }
+}
+
+export async function onEquipItemSlot (event, target) {
+  event.preventDefault()
+  if (!this.isEditable) return
+  const item = this.actor?.items.get(target.dataset.itemId)
+  if (!item) return
+  await openEquipMenu(this.actor, item)
+}
+
 // Decorates sortedAttributes/sortedSkills (nested {group: {id: {...}}}
 // objects already built by wod5e's own prepareStatsContext) with a
-// .tooltip field per leaf attribute/skill, for the Attributes & Skills tab
-// shared by every splat.
-export function decorateStatsTooltips (context, canEdit) {
+// .tooltip field per leaf attribute/skill, plus equipped weapons/armor and
+// conditions context for the Attributes & Skills tab shared by every splat.
+export function decorateStatsTooltips (context, canEdit, actor = context.actor) {
   context.canEditSkills = canEdit
+  context.canEditStats = canEdit
   for (const group of Object.values(context.sortedAttributes ?? {})) {
     for (const attribute of Object.values(group)) {
       attribute.tooltip = ATTRIBUTE_TOOLTIPS[attribute.id] || ''
@@ -157,6 +237,11 @@ export function decorateStatsTooltips (context, canEdit) {
       skill.tooltip = SKILL_TOOLTIPS[skill.id] || ''
     }
   }
+
+  context.equippedWeapons = buildEquippedWeapons(actor)
+  const armorData = buildEquippedArmors(actor)
+  context.equippedArmors = armorData.items
+  context.totalArmor = armorData.totalArmor
 
   return context
 }

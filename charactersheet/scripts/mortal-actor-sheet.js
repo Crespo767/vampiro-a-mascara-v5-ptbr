@@ -13,7 +13,8 @@ import {
   prepareMeritsFlawsContext,
   prepareEquipmentSheetContext,
   decorateStatsTooltips,
-  onToggleExpandRow
+  onToggleExpandRow,
+  onEquipItemSlot
 } from './shared-context.js'
 import { onCreateCondition, onSearchConditions, withConditionDrop } from './condition-picker.js'
 import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium } from './compendium-picker.js'
@@ -36,7 +37,8 @@ export class CharacterSheetMortalActorSheet extends withHeaderDamageTracks(withL
       openMeritsFlawsCompendium: onOpenMeritsFlawsCompendium,
       openEquipmentCompendium: onOpenEquipmentCompendium,
       createCondition: onCreateCondition,
-      toggleExpandRow: onToggleExpandRow
+      toggleExpandRow: onToggleExpandRow,
+      equipItemSlot: onEquipItemSlot
     }
   }
 
@@ -116,7 +118,7 @@ export class CharacterSheetMortalActorSheet extends withHeaderDamageTracks(withL
       case 'header':
         return { ...context, humanity: this.actor.system.humanity }
       case 'stats':
-        return decorateStatsTooltips(context, this.isEditable)
+        return decorateStatsTooltips(context, this.isEditable, this.actor)
       case 'features':
         return prepareMeritsFlawsContext(context, this.actor, this.isEditable)
       case 'biography':

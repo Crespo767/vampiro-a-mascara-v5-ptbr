@@ -321,6 +321,7 @@ function bindEquipInterception(app, html) {
 
   const chatButtons = html.querySelectorAll?.('[data-action="itemChat"]') ?? []
   chatButtons.forEach((chatButton) => {
+    if (chatButton.closest('.cs-stats-bottom-box')) return
     const itemId = chatButton.closest('[data-item-id]')?.dataset.itemId
     const item = itemId ? actor.items.get(itemId) : null
 
@@ -368,6 +369,7 @@ function bindRepairInterception(app, html) {
 
   const chatButtons = html.querySelectorAll?.('[data-action="itemChat"]') ?? []
   chatButtons.forEach((chatButton) => {
+    if (chatButton.closest('.cs-stats-bottom-box')) return
     const itemId = chatButton.closest('[data-item-id]')?.dataset.itemId
     const item = itemId ? actor.items.get(itemId) : null
 

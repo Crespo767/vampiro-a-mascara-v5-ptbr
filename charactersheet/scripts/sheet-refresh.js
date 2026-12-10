@@ -25,8 +25,8 @@ const ITEM_PARTS = {
   gift: ['gifts'],
   perk: ['edges'],
   edgepool: ['edges'],
-  weapon: ['equipment'],
-  armor: ['equipment'],
+  weapon: ['equipment', 'stats'],
+  armor: ['equipment', 'stats'],
   gear: ['equipment'],
   talisman: ['equipment'],
   clan: ['header', 'blood'],
@@ -152,6 +152,8 @@ async function refreshItemList (sheet, key) {
   if (!list.isConnected) return
 
   list.innerHTML = html
+  const count = sheet.element.querySelector('[data-condition-count]')
+  if (count) count.textContent = String(items.length)
   bindDraggableItems(sheet, list)
 }
 

@@ -87,20 +87,97 @@
             </div>
         </div>
 
-        <div class="cs-conditions-section">
-            <div class="resource-header"><span class="header-label">{{localize "WOD5E.ItemsList.Conditions"}}</span></div>
-            <div class="stats-container cs-conditions-list">
-                <div class="items-list flexrow" data-condition-rows>
+        <div class="cs-stats-bottom-grid">
+            <div class="cs-stats-bottom-box cs-stats-conditions-box">
+                <div class="cs-stats-box-header">
+                    <span class="cs-stats-box-title">{{localize "WOD5E.ItemsList.Conditions"}}</span>
+                    <span class="cs-eq-count" data-condition-count>{{conditions.length}}</span>
+                    <span class="cs-expand-spacer"></span>
+                    <button type="button" class="cs-eq-add cs-compendium-search" data-action="searchConditions"
+                        {{#unless canEditStats}}disabled{{/unless}}
+                        title="Abrir compêndio de Condições" aria-label="Abrir compêndio de Condições">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="cs-eq-add" data-action="createCondition"
+                        {{#unless canEditStats}}disabled{{/unless}}
+                        title="{{localize 'WOD5E.Add'}}" aria-label="{{localize 'WOD5E.Add'}}">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="cs-stats-box-body" data-condition-rows>
                     {{> "modules/vampiro-a-mascara-v5-ptbr/charactersheet/templates/condition-rows.hbs"}}
                 </div>
-                <div class="flex-group-center">
-                    <button type="button" class="item-control search-data-item flex-center cs-compendium-search" data-action="searchConditions"
-                        title="Abrir compêndio de Condições" aria-label="Abrir compêndio de Condições">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
-                    <a class="item-control item-create" data-action="createCondition" title="{{localize 'WOD5E.Add'}}">
-                        <i class="fas fa-plus"></i>
-                    </a>
+            </div>
+
+            <div class="cs-stats-bottom-box cs-stats-weapons-box">
+                <div class="cs-stats-box-header">
+                    <span class="cs-stats-box-title">Armas</span>
+                    <span class="cs-eq-count">{{equippedWeapons.length}}</span>
+                </div>
+                <div class="cs-stats-box-body">
+                    {{#each equippedWeapons as |weapon|}}
+                        <div class="cs-stats-gear-row{{#if weapon.broken}} cs-gear-broken{{/if}}" data-drag="true" data-item-id="{{weapon.id}}" data-document-uuid="{{weapon.uuid}}" data-type="Item">
+                            <a class="cs-gear-thumb rollable-item" data-action="rollItem" data-item-uuid="{{weapon.uuid}}"
+                                data-tooltip="Rolar ataque com {{weapon.name}}">
+                                <img src="{{weapon.img}}" alt="{{weapon.name}}" width="26" height="26" />
+                                <span class="cs-gear-roll-badge" aria-hidden="true"><i class="fa-solid fa-dice-d10"></i></span>
+                            </a>
+                            <span class="cs-gear-name" data-tooltip="{{weapon.name}}">{{weapon.name}}</span>
+                            <button type="button" class="cs-gear-slot-pill" data-action="equipItemSlot" data-item-id="{{weapon.id}}"
+                                {{#unless ../canEditStats}}disabled{{/unless}}
+                                data-tooltip="{{weapon.slotLabel}} — clique para alterar">
+                                {{weapon.slotBadge}}
+                            </button>
+                            <span class="cs-gear-stat" data-tooltip="{{weapon.statTooltip}}">{{weapon.damageText}}</span>
+                            <span class="cs-gear-actions">
+                                <a class="cs-row-icon" data-action="itemChat" data-item-id="{{weapon.id}}" data-tooltip="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
+                                    <i class="fas fa-comment-alt"></i>
+                                </a>
+                                <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{weapon.id}}" data-tooltip="{{localize 'WOD5E.Edit'}}">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </span>
+                        </div>
+                    {{else}}
+                        <p class="cs-stats-empty">Nenhuma arma equipada.</p>
+                    {{/each}}
+                </div>
+            </div>
+
+            <div class="cs-stats-bottom-box cs-stats-armor-box">
+                <div class="cs-stats-box-header">
+                    <span class="cs-stats-box-title">Armaduras</span>
+                    <span class="cs-eq-count">{{equippedArmors.length}}</span>
+                    {{#if equippedArmors.length}}
+                        <span class="cs-expand-spacer"></span>
+                        <span class="cs-armor-total-badge" data-tooltip="Proteção total das armaduras equipadas">Total {{totalArmor}}</span>
+                    {{/if}}
+                </div>
+                <div class="cs-stats-box-body">
+                    {{#each equippedArmors as |armor|}}
+                        <div class="cs-stats-gear-row{{#if armor.broken}} cs-gear-broken{{/if}}" data-drag="true" data-item-id="{{armor.id}}" data-document-uuid="{{armor.uuid}}" data-type="Item">
+                            <span class="cs-gear-thumb cs-gear-thumb-static">
+                                <img src="{{armor.img}}" alt="{{armor.name}}" width="26" height="26" />
+                            </span>
+                            <span class="cs-gear-name" data-tooltip="{{armor.name}}">{{armor.name}}</span>
+                            <button type="button" class="cs-gear-slot-pill" data-action="equipItemSlot" data-item-id="{{armor.id}}"
+                                {{#unless ../canEditStats}}disabled{{/unless}}
+                                data-tooltip="{{armor.slotLabel}} — clique para alterar">
+                                {{armor.slotBadge}}
+                            </button>
+                            <span class="cs-gear-stat" data-tooltip="{{armor.statTooltip}}">{{armor.armorValue}}</span>
+                            <span class="cs-gear-actions">
+                                <a class="cs-row-icon" data-action="itemChat" data-item-id="{{armor.id}}" data-tooltip="{{localize 'WOD5E.ItemsList.ShowToChat'}}">
+                                    <i class="fas fa-comment-alt"></i>
+                                </a>
+                                <a class="cs-row-icon" data-action="itemEdit" data-item-id="{{armor.id}}" data-tooltip="{{localize 'WOD5E.Edit'}}">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </span>
+                        </div>
+                    {{else}}
+                        <p class="cs-stats-empty">Nenhuma armadura equipada.</p>
+                    {{/each}}
                 </div>
             </div>
         </div>

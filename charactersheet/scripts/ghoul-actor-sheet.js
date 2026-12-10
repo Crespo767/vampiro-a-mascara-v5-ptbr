@@ -11,7 +11,8 @@ import {
   prepareMeritsFlawsContext,
   prepareEquipmentSheetContext,
   decorateStatsTooltips,
-  onToggleExpandRow
+  onToggleExpandRow,
+  onEquipItemSlot
 } from './shared-context.js'
 import { onCreateCondition, onSearchConditions, withConditionDrop } from './condition-picker.js'
 import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium } from './compendium-picker.js'
@@ -42,6 +43,7 @@ export class CharacterSheetGhoulActorSheet extends withHeaderDamageTracks(withLo
       openDisciplineCompendium: onOpenDisciplineCompendium,
       createCondition: onCreateCondition,
       toggleExpandRow: onToggleExpandRow,
+      equipItemSlot: onEquipItemSlot,
     }
   }
 
@@ -130,7 +132,7 @@ export class CharacterSheetGhoulActorSheet extends withHeaderDamageTracks(withLo
       case 'header':
         return this.prepareHeaderContext(context, this.actor)
       case 'stats':
-        return decorateStatsTooltips(context, this.isEditable)
+        return decorateStatsTooltips(context, this.isEditable, this.actor)
       case 'disciplines':
         context.canEditDisciplines = this.isEditable
         return prepareDisciplinesFlatContext(context)

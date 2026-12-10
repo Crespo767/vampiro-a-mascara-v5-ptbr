@@ -12,4 +12,6 @@
             <a class="item-control condition-delete" data-action="itemDelete" data-item-id="{{condition.id}}" title="{{localize 'WOD5E.Delete'}}"><i class="fas fa-trash"></i></a>
         </div>
     </div>
+{{else}}
+    <p class="cs-stats-empty">Nenhuma condição.</p>
 {{/each}}

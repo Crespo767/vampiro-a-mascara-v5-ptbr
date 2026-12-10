@@ -2354,3 +2354,234 @@
   letter-spacing: 0.04em;
   color: var(--vtm5e-cs-red-bright);
 }
+
+/* ---------- Aba principal: rodapé Condições | Armas | Armaduras ---------- */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) section.tab[data-tab="stats"] {
+  container-type: inline-size;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@container (max-width: 780px) {
+  .actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-bottom-box {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--vtm5e-cs-border);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 10px 5px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid var(--vtm5e-cs-red-mid);
+  color: var(--vtm5e-cs-red-bright);
+  font-family: var(--vtm5e-cs-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-armor-total-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--vtm5e-cs-red-mid);
+  border-radius: 3px;
+  background: rgba(139, 10, 16, 0.28);
+  color: var(--vtm5e-cs-text);
+  font-family: var(--vtm5e-cs-font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--vtm5e-cs-text-dim);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Linhas dentro de Condições no rodapé em 3 colunas */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--vtm5e-cs-border);
+  border-radius: 0;
+  background: transparent;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row:last-child {
+  border-bottom: 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .item-image {
+  flex: 0 0 24px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .item-image img {
+  width: 24px;
+  height: 24px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .cs-condition-name {
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .item-controls {
+  gap: 6px;
+  font-size: 11px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .item-controls a {
+  color: var(--vtm5e-cs-text-dim);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-conditions-box .cs-condition-row > .item-controls a:hover {
+  color: var(--vtm5e-cs-red-bright);
+}
+
+/* Linhas de Armas e Armaduras equipadas no rodapé */
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-gear-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--vtm5e-cs-border);
+  background: transparent;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-gear-row:last-child {
+  border-bottom: 0;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-gear-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-gear-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-thumb {
+  position: relative;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-thumb.cs-gear-thumb-static {
+  cursor: default;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-thumb img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid var(--vtm5e-cs-border);
+  border-radius: 3px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-thumb.rollable-item:hover img {
+  border-color: var(--vtm5e-cs-red-bright);
+  transform: scale(1.06);
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-roll-badge {
+  position: absolute;
+  left: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(14, 14, 16, 0.92);
+  border: 1px solid var(--vtm5e-cs-red-mid);
+  color: var(--vtm5e-cs-red-bright);
+  font-size: 7px;
+  line-height: 1;
+  pointer-events: none;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vtm5e-cs-text);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-stats-gear-row.cs-gear-broken .cs-gear-name {
+  color: var(--vtm5e-cs-text-dim);
+  text-decoration: line-through;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) button.cs-gear-slot-pill {
+  flex: 0 0 auto;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  border: 1px solid var(--vtm5e-cs-border) !important;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35) !important;
+  box-shadow: none !important;
+  color: var(--vtm5e-cs-text-dim) !important;
+  font-family: var(--vtm5e-cs-font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) button.cs-gear-slot-pill:hover:not(:disabled) {
+  color: var(--vtm5e-cs-text) !important;
+  border-color: var(--vtm5e-cs-red-mid) !important;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-stat {
+  flex: 0 0 auto;
+  min-width: 18px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vtm5e-cs-red-bright);
+  white-space: nowrap;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.actor.sheet:is(.vampire, .ghoul, .mortal, .hunter, .werewolf, .spc):not(.group) .cs-gear-actions .cs-row-icon {
+  font-size: 11px;
+}

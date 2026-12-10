@@ -2,7 +2,9 @@ import { getImpairmentKey } from '../../automation/scripts/impairment-conditions
 import { formatDataItemId } from '/systems/wod5e/system/actor/scripts/format-data-item-id.js'
 import { openVisibleCompendium, pickCompendiumItem } from './compendium-picker.js'
 
-const CONDITIONS_PACK = 'wod5e.conditions'
+const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
+const CONDITIONS_PACK = `${MODULE_ID}.conditions`
+const FALLBACK_CONDITIONS_PACK = 'wod5e.conditions'
 
 async function createCondition (sheet, data) {
   if (!sheet.isEditable) return
@@ -13,6 +15,12 @@ async function importCondition (sheet, condition) {
   const impairment = getImpairmentKey(condition)
   if (impairment && sheet.actor.items.some(item => getImpairmentKey(item) === impairment)) {
     ui.notifications.warn('O personagem já tem esta condição de debilitação.')
+    return
+  }
+
+  const key = condition.getFlag?.(MODULE_ID, 'conditionKey') ?? condition.flags?.[MODULE_ID]?.conditionKey
+  if (key && sheet.actor.items.some(item => item.type === 'condition' && (item.getFlag?.(MODULE_ID, 'conditionKey') ?? item.flags?.[MODULE_ID]?.conditionKey) === key)) {
+    ui.notifications.warn(`O personagem já tem a condição "${condition.name}".`)
     return
   }
 
@@ -61,7 +69,7 @@ export async function onSearchConditions (_event, target) {
 
   target.disabled = true
   try {
-    if (await openVisibleCompendium(CONDITIONS_PACK)) return
+    if (await openVisibleCompendium(CONDITIONS_PACK) || await openVisibleCompendium(FALLBACK_CONDITIONS_PACK)) return
 
     const condition = await pickCompendiumItem('condition', 'Condição')
     if (condition && this.isEditable) await importCondition(this, condition)

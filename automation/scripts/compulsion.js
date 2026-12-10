@@ -41,12 +41,12 @@ const CLAN_COMPULSIONS = {
   gangrel: {
     name: 'Feral Impulses',
     label: 'Impulsos Ferais',
-    text: 'Retornando a um estado animal, o vampiro regressa a um ponto onde a fala se torna difícil, as roupas desconfortáveis e os argumentos são mais bem-resolvidos com garras e presas.<br><br>Durante uma cena, o vampiro sofre uma penalidade de três dados em todas as rolagens e envolvam Manipulação e Inteligência. Ele só consegue pronunciar sentenças monossilábicas nesse período.'
+    text: 'Retornando a um estado animal, o vampiro regressa a um ponto onde a fala se torna difícil, as roupas desconfortáveis e os argumentos são mais bem-resolvidos com garras e presas.<br><br>Durante uma cena, o vampiro sofre uma penalidade de três dados em todas as rolagens que envolvam Manipulação e Inteligência. Ele só consegue pronunciar sentenças monossilábicas nesse período.'
   },
   malkavian: {
     name: 'Delusion',
     label: 'Delírio',
-    text: 'Com seus dons extrassensoriais enlouquecidos, o vampiro experimenta o que podem ser verdades ou presságios, mas que os outros chamam de delírios trazidos à tona pela Fome.<br><br>Apesar de ainda estarem funcionais, a mente e as percepções do vampiro ficam distorcidas. Durante uma cena, ele sofre uma penalidade de dois dados em rolagens e envolvam Destreza, Manipulação, Autocontrole e Raciocínio, bem como em rolagens para resistir ao frenesi de terror.'
+    text: 'Com seus dons extrassensoriais enlouquecidos, o vampiro experimenta o que podem ser verdades ou presságios, mas que os outros chamam de delírios trazidos à tona pela Fome.<br><br>Apesar de ainda estarem funcionais, a mente e as percepções do vampiro ficam distorcidas. Durante uma cena, ele sofre uma penalidade de dois dados em rolagens que envolvam Destreza, Manipulação, Autocontrole e Raciocínio, bem como em rolagens para resistir ao frenesi de terror.'
   },
   nosferatu: {
     name: 'Cryptophilia',

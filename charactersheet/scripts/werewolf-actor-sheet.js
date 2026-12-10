@@ -14,7 +14,8 @@ import {
   prepareMeritsFlawsContext,
   prepareEquipmentSheetContext,
   decorateStatsTooltips,
-  onToggleExpandRow
+  onToggleExpandRow,
+  onEquipItemSlot
 } from './shared-context.js'
 import { onCreateCondition, onSearchConditions, withConditionDrop } from './condition-picker.js'
 import { onOpenEquipmentCompendium, onOpenMeritsFlawsCompendium } from './compendium-picker.js'
@@ -41,7 +42,8 @@ export class CharacterSheetWerewolfActorSheet extends withHeaderDamageTracks(wit
       openMeritsFlawsCompendium: onOpenMeritsFlawsCompendium,
       openEquipmentCompendium: onOpenEquipmentCompendium,
       createCondition: onCreateCondition,
-      toggleExpandRow: onToggleExpandRow
+      toggleExpandRow: onToggleExpandRow,
+      equipItemSlot: onEquipItemSlot
     }
   }
 
@@ -135,7 +137,7 @@ export class CharacterSheetWerewolfActorSheet extends withHeaderDamageTracks(wit
 
     switch (partId) {
       case 'stats':
-        return decorateStatsTooltips(context, this.isEditable)
+        return decorateStatsTooltips(context, this.isEditable, this.actor)
       case 'gifts':
         return { ...context, canEditGifts: this.isEditable }
       case 'features':

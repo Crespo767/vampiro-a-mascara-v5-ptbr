@@ -20,6 +20,7 @@
  * parallel one.
  */
 const MODULE_ID = 'vampiro-a-mascara-v5-ptbr'
+const MODULE_CONDITIONS_PACK = `${MODULE_ID}.conditions`
 const CONDITIONS_PACK = 'wod5e.conditions'
 
 const IMPAIRMENT_DEFS = {
@@ -230,9 +231,14 @@ async function getConditionItemData(key, def) {
 
 async function findCompendiumCondition(dataItemId, label) {
   if (!cachedConditionDocs) {
-    const pack = game.packs.get(CONDITIONS_PACK)
-    if (!pack) return null
-    cachedConditionDocs = await pack.getDocuments()
+    const docs = []
+    for (const packId of [MODULE_CONDITIONS_PACK, CONDITIONS_PACK]) {
+      const pack = game.packs.get(packId)
+      if (!pack) continue
+      docs.push(...await pack.getDocuments())
+    }
+    if (!docs.length) return null
+    cachedConditionDocs = docs
   }
 
   return cachedConditionDocs.find(
