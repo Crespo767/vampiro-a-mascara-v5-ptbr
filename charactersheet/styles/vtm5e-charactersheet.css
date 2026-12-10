@@ -198,7 +198,7 @@
 .actor.sheet.vampire:not(.spc):not(.group) .cs-header-topright {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
@@ -219,20 +219,23 @@
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bane-compulsion {
-  width: 260px;
-  max-width: 260px;
+  width: fit-content;
+  min-width: 0;
+  max-width: 270px;
   border: 1px solid var(--vtm5e-cs-border);
   border-radius: 4px;
-  padding: 5px 10px;
+  padding: 3px 8px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-line {
   display: flex;
   flex-wrap: nowrap;
   align-items: baseline;
-  gap: 6px;
-  font-size: 12px;
-  margin-bottom: 3px;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: left;
+  margin-bottom: 2px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-line:last-child {
@@ -241,8 +244,9 @@
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-label {
   font-family: var(--vtm5e-cs-font-display);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--vtm5e-cs-text-dim);
   white-space: nowrap;
@@ -253,6 +257,10 @@
   color: var(--vtm5e-cs-text);
   cursor: help;
   border-bottom: 1px dotted var(--vtm5e-cs-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-value.cs-bc-none {
@@ -267,7 +275,8 @@
   background: transparent !important;
   border: none !important;
   color: var(--vtm5e-cs-text);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.25;
   padding: 0 !important;
   min-height: 0 !important;
   height: auto !important;
@@ -279,11 +288,14 @@
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-select {
   appearance: auto;
   color-scheme: dark;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
+  width: 0 !important;
+  min-width: 112px !important;
+  text-overflow: ellipsis;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-input {
-  width: 90px;
+  width: 82px;
 }
 
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-input::placeholder {
@@ -1251,8 +1263,8 @@
 .actor.sheet.vampire:not(.spc):not(.group) .cs-bc-value-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11px;
   color: var(--vtm5e-cs-text);
 }
 

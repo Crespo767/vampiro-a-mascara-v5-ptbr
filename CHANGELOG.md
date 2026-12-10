@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.14.25 — Quadro de Perdição e Compulsão compacto
+
+- **Compactação do quadro no cabeçalho:** `.cs-bane-compulsion` deixa de usar largura fixa de `260 px` e passa a ajustar ao conteúdo (`width: fit-content; max-width: 270 px`) com preenchimento interno reduzido (`3 px 8 px`), rótulos em `10 px`, valores e seletor em `11 px` e alinhamento vertical centralizado em `.cs-header-topright`.
+- **Linha única sem quebra apertada:** o nome da Perdição do Clã (como `Perspectiva Fraturada` ou `Características Bestiais`) permanece em uma única linha com reticências apenas se exceder o limite, enquanto o seletor de Compulsão usa `min-width: 112 px` e `text-overflow: ellipsis` para manter o quadro compacto sem comprimir o texto nem deslocar o cabeçalho.
+
 ## 1.14.24 — Atributos e Habilidades sem cabeçalhos de coluna
 
 - **Remoção dos títulos de coluna:** removidos os rótulos "Físicos", "Sociais" e "Mentais" acima das colunas de Atributos e de Habilidades em todos os tipos de ficha.
